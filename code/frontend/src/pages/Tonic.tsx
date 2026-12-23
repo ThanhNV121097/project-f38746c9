@@ -49,9 +49,9 @@ export default function TonicPage() {
           <span aria-hidden="true">/</span>
           <span className="text-ink">{item.name}</span>
         </nav>
-        <div className="mt-6 grid gap-10 lg:grid-cols-12 lg:gap-14">
-          <div className="lg:col-span-6">
-            <p className="inline-flex h-7 items-center rounded-full bg-accent-soft px-3 text-[length:var(--size-small)]">{needLabel(item.need)}</p>
+        <div className="mt-6 grid gap-10 lg:grid-cols-12 lg:items-stretch lg:gap-14">
+          <div className="flex flex-col lg:col-span-6">
+            <p className="inline-flex h-7 self-start items-center rounded-full bg-accent-soft px-3 text-[length:var(--size-small)]">{needLabel(item.need)}</p>
             <h1 className="mt-4 text-[length:var(--size-h1)] leading-[1.1]">{item.name}</h1>
             <p className="mt-6 font-display text-[length:var(--size-h3)] leading-tight">{item.purpose}</p>
             <p className="mt-4 max-w-[44ch] text-ink-soft">{item.summary}</p>
@@ -70,7 +70,7 @@ export default function TonicPage() {
               </div>
             </dl>
             <DayMeter days={item.days} label={`${item.days} ${dayWord}`} className="mt-6" />
-            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+            <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-4 pt-8">
               <Pill to={order} icon="chat" extra={{ "data-testid": "order-button", "data-magnetic": true }}>
                 <T k={out ? "pages.tonic.waitlist" : "pages.tonic.order"} />
               </Pill>
@@ -78,13 +78,13 @@ export default function TonicPage() {
                 <Icon name={out ? "alert" : "done"} size={18} />
                 <T k={out ? "card.out" : "pages.tonic.in_stock"} />
                 {out && item.next_batch_date && (
-                  <span className="text-ink-soft">· {fill(nextBatch, { date: formatDate(item.next_batch_date, "medium") })}</span>
+                  <span className="text-ink-soft">· {fill(nextBatch, { date: formatDate(item.next_batch_date) })}</span>
                 )}
               </p>
             </div>
           </div>
-          <div className="lg:col-span-6">
-            <ProductGallery images={[item.image, item.image_back]} alt={item.name} aspect="4/3" />
+          <div className="flex flex-col lg:col-span-6">
+            <ProductGallery images={[item.image, item.image_back]} alt={item.name} aspect="4/3" fill className="flex-1" />
           </div>
         </div>
       </section>
