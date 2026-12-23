@@ -24,6 +24,7 @@ export default function Tonics() {
   const counts = countByNeed(everything);
   const lone = found.items.length % 2 === 1;
   const countWord = useContent<string>(found.total === 1 ? "pages.tonics.count_one" : "pages.tonics.count");
+  const filterLabel = useContent<string>("pages.tonics.filter");
   return (
     <>
       <section className="mx-auto max-w-page px-[var(--gutter)] pb-16 pt-6 lg:pb-24 lg:pt-10">
@@ -35,7 +36,7 @@ export default function Tonics() {
           <p className="text-sm text-ink-soft lg:col-span-5 lg:text-right" aria-live="polite">{fill(countWord, { count: found.total })}</p>
         </div>
 
-        <div className="mt-10 flex flex-wrap items-center gap-2" role="group" aria-label={useContent<string>("pages.tonics.filter")}>
+        <div className="mt-10 flex flex-wrap items-center gap-2" role="group" aria-label={filterLabel}>
           <button type="button" data-testid="need-all" aria-pressed={!need} onClick={() => q.set("need", "")}
             className={`${pill} ${!need ? "border-ink bg-ink text-surface" : "border-line bg-surface hover:border-ink"}`}>
             <T k="pages.tonics.all" /> <span className="tabular-nums opacity-70">{everything.length}</span>
