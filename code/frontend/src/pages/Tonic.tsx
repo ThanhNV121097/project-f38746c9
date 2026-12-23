@@ -49,7 +49,7 @@ export default function TonicPage() {
           <span aria-hidden="true">/</span>
           <span className="text-ink">{item.name}</span>
         </nav>
-        <div className="mt-6 grid items-start gap-10 lg:grid-cols-12 lg:gap-14">
+        <div className="mt-6 grid gap-10 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-6">
             <p className="inline-flex h-7 items-center rounded-full bg-accent-soft px-3 text-[length:var(--size-small)]">{needLabel(item.need)}</p>
             <h1 className="mt-4 text-[length:var(--size-h1)] leading-[1.1]">{item.name}</h1>
@@ -112,9 +112,9 @@ export default function TonicPage() {
             </div>
           </div>
           <ProductTabs className="lg:col-span-2" tabs={[
-            { label: <T k="pages.tonic.tabs.about" />, content: item.description && (<><p>{item.description}</p>{item.taste && <p className="mt-4 text-ink-soft"><T k="pages.tonic.tastes" />: {item.taste}</p>}</>) },
-            { label: <T k="pages.tonic.tabs.keeping" />, content: item.keeping && <p>{item.keeping}</p> },
-            { label: <T k="pages.tonic.tabs.safety" />, content: item.not_for && <p>{item.not_for}</p> },
+            { label: <T k="pages.tonic.tabs.about" />, content: item.description && (<><p className="max-w-[60ch]">{item.description}</p>{item.taste && <p className="mt-4 max-w-[60ch] text-ink-soft"><T k="pages.tonic.tastes" />: {item.taste}</p>}</>) },
+            { label: <T k="pages.tonic.tabs.keeping" />, content: item.keeping && <p className="max-w-[60ch]">{item.keeping}</p> },
+            { label: <T k="pages.tonic.tabs.safety" />, content: item.not_for && <p className="max-w-[60ch]">{item.not_for}</p> },
           ]} />
         </div>
       </section>
