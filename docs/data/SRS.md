@@ -158,7 +158,7 @@ Behaviour:
 | AC-17 | The owner's session | `POST /v1/tonics` with an `id` of `x` in the body | The id the server makes is used, not `x` |
 | AC-18 | The owner's session | `PUT /v1/shop/an-tra` with `{"hanoi_fee": 30000}` | 200; `GET /v1/shop/an-tra` shows 30000 |
 | AC-19 | The owner's session | `PUT /v1/faqs/collect` with a changed `answer` | 200; the list shows it at the same position |
-| AC-20 | The owner's session | `DELETE /v1/tonics/<new id>` | 204 (or 200); `GET` of it answers 404 and the total drops by one |
+| AC-20 | The owner's session | `DELETE /v1/tonics/<new id>` | 204 with no body; `GET` of it answers 404 and the total drops by one |
 | AC-21 | The owner's session | `PUT /v1/tonics/nothing` | 404 |
 | AC-22 | Any session state | `POST /v1/orders` or `POST /v1/messages` | 404: no such collection |
 | AC-23 | A visitor with no session posts 30 times to `/v1/tonics` | Any | All 30 answer 401 (not 429): there is no public add |
