@@ -303,7 +303,8 @@ Behaviour:
 | # | Given | When | Then |
 |---|---|---|---|
 | AC-1 | Phone "0901 234 567" is set | The black band is read | A link `tel:0901234567` shows the number as written |
-| AC-2 | Zalo "+84 901 234 567" is set | The footer is read | A link to `https://zalo.me/+84901234567` shows |
+| AC-2 | Zalo "+84 901 234 567" is set | The footer is read | A link to `https://zalo.me/84901234567` shows, with no "+", and the number as written is its text |
+| AC-5 | Phone "+84 901 234 567" is set | The black band is read | A link `tel:+84901234567` shows (the call link keeps the "+") |
 | AC-3 | All five contact values empty | The home page loads | No call, Zalo or email link is on the page; "Message us" and the form are |
 | AC-4 | Zalo is "none" (no digits) | The footer is read | No Zalo line is drawn |
 
