@@ -1,6 +1,10 @@
 {
   "_invented": [
-    "band.line"
+    "band.line",
+    "pages.order.steps",
+    "pages.order.delivery",
+    "pages.order.band",
+    "pages.contact.lede"
   ],
   "band": {
     "heading": "Message us to order.",
@@ -105,6 +109,18 @@
       {
         "href": "/tonics",
         "label": "The six"
+      },
+      {
+        "href": "/how-to-order",
+        "label": "How to order"
+      },
+      {
+        "href": "/how-to-order#delivery",
+        "label": "Delivery"
+      },
+      {
+        "href": "/how-to-order#questions",
+        "label": "Questions"
       }
     ],
     "menu": {
@@ -120,6 +136,140 @@
     "home": "Back to the home page",
     "lede": "The address may be mistyped, or the page has moved. Everything else is where it was.",
     "title": "This page is not here"
+  },
+  "pages": {
+    "contact": {
+      "about": "About",
+      "alt": "A woman writing a note at a table",
+      "asks": {
+        "how_many": "How many",
+        "jar": "Which jar",
+        "where": "Where it is going"
+      },
+      "asks_heading": "What to put in your message",
+      "description": "Message An Trà to order a jar: your name, a phone or email, and what you would like.",
+      "heading": "Message us to order.",
+      "help": {
+        "delivery": "Delivery and collecting",
+        "questions": "Questions people ask first",
+        "six": "All six jars"
+      },
+      "help_heading": "Before you write",
+      "lede": "Write which jar and how many. We reply, confirm what is in stock, and send the total.",
+      "order_message": "Hello An Trà, I would like to order one jar of {name}.",
+      "panel_heading": "Your message",
+      "title": "Contact — An Trà",
+      "waitlist_message": "Hello An Trà, please tell me when {name} is back in stock."
+    },
+    "order": {
+      "alt": "A parcel packed and ready to send",
+      "ask": "Ask us",
+      "band": "Quick to answer, quick to send.",
+      "delivery": {
+        "elsewhere_fee": "Fee in our reply",
+        "elsewhere_label": "Elsewhere in Vietnam",
+        "free": "Free from {amount}",
+        "hanoi": "Our own courier, about {days} days from the day we confirm.",
+        "hanoi_label": "Hanoi",
+        "heading": "Delivery and collecting",
+        "line": "Where we send, what it costs, and how you pay.",
+        "pay_label": "Paying",
+        "pickup_fee": "Free",
+        "pickup_label": "Collecting"
+      },
+      "description": "Order An Trà jars by message: tell us which jar and how many, we confirm stock and the total, then deliver in Hanoi or post anywhere in Vietnam.",
+      "figures": {
+        "days": "days to a door in Hanoi",
+        "free": "and delivery in Hanoi is free",
+        "reply": "hours to a reply, at most"
+      },
+      "heading": "Order by message.",
+      "lede": "We do not sell online yet. You message us, we confirm, and the jar comes to you.",
+      "questions_heading": "Questions people ask first",
+      "questions_line": "If yours is not here, ask us.",
+      "steps": [
+        {
+          "body": "Tell us which jar and how many, and where it is going.",
+          "icon": "chat",
+          "title": "Message us"
+        },
+        {
+          "body": "We check the jar is in stock and send you the total with delivery.",
+          "icon": "check",
+          "title": "We confirm"
+        },
+        {
+          "body": "We deliver in Hanoi or post it, or you collect. You pay as we agree in our reply.",
+          "icon": "package",
+          "title": "It arrives"
+        }
+      ],
+      "steps_heading": "Three steps",
+      "steps_line": "No account and no cart. Just a message.",
+      "title": "How to order — An Trà"
+    },
+    "tonic": {
+      "back": "The six",
+      "band": "One jar of {name} is {price}. It lasts {days} days: about {per_day} a day.",
+      "crumb": "Where you are",
+      "delivery": "Delivery and collecting",
+      "fig": {
+        "days": "days a jar lasts",
+        "jar": "in the jar",
+        "price": "a jar"
+      },
+      "in_it": "What is in it",
+      "in_it_line": "Most first, as printed on the jar.",
+      "in_stock": "In stock today",
+      "missing": "That jar is not here",
+      "next": "Next to try",
+      "next_batch": "next batch about {date}",
+      "on_jar": "On the jar",
+      "order": "Message to order",
+      "spec": {
+        "jar": "Jar",
+        "keeps": "Keeps",
+        "lasts": "Lasts",
+        "pack": "You get",
+        "per_day": "A day costs"
+      },
+      "tabs": {
+        "about": "About",
+        "keeping": "Keeping it",
+        "safety": "Who should not"
+      },
+      "take": {
+        "heading": "How to take it",
+        "how_much": "How much",
+        "in_what": "In what",
+        "line": "As printed on the jar.",
+        "when": "When"
+      },
+      "tastes": "Tastes",
+      "waitlist": "Tell me when it is back"
+    },
+    "tonics": {
+      "all": "All",
+      "clear": "Clear filters",
+      "col": {
+        "days": "Days",
+        "for": "For",
+        "per_day": "A day",
+        "price": "Price",
+        "tonic": "Tonic"
+      },
+      "compare": "Side by side",
+      "compare_line": "The same six, by what a day of each costs. A jar's days are counted from the dose on its label.",
+      "count": "{count} jars",
+      "count_one": "{count} jar",
+      "description": "Six herbal tonics in glass jars, each for one plain thing, with what is in it, how to take it, how many days a jar lasts and the price.",
+      "empty": "No jar matches that. Clear the filters to see all six.",
+      "filter": "Filter by need",
+      "heading": "The six",
+      "in_stock": "In stock now",
+      "lede": "Pick by what you need. Every jar shows its days, its size and its price.",
+      "title": "The six — An Trà"
+    }
   },
   "site": {
     "description": "An Trà makes six herbal tonics in glass jars in Hanoi. Each is for one plain thing, and every jar says what is in it, how to take it and how many days it lasts.",
