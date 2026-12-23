@@ -274,7 +274,7 @@ The module has no screen of its own. It serves the screens of the other two modu
 
 ## 7. Dependencies and assumptions
 
-- **Depends on:** the `admin` module for the session check every write makes; the storage host and `internal/upload` for pictures; the frontend scaffold's `src/lib/first-data.ts`.
+- **Depends on:** the `admin` module for the session check every write makes; the storage host (or the server's own disk on a local run) for pictures; the frontend scaffold's `src/lib/first-data.ts`.
 - **Assumption:** `position` of a seeded record is the file's own `position` value (tonics 1–6, faqs 1–8), because the order of the owner's file is the same and the value was already part of the records the owner edited; it is not re-numbered from 0. If TL prefers a 0-based index the order is identical.
 - **Assumption:** a deleted seeded record stays deleted; the seed runs once.
 - **Assumption:** the `need` and `stock` choices come from the schema's `options`; adding a new need is a schema change made in the Studio, not through the API.
