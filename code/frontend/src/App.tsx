@@ -1,6 +1,10 @@
 import { useEffect } from "react";
 import { Outlet, Route, Routes } from "react-router-dom";
 import Home from "./pages/Home";
+import Tonics from "./pages/Tonics";
+import TonicPage from "./pages/Tonic";
+import HowToOrder from "./pages/HowToOrder";
+import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
 import SiteHeader from "./components/SiteHeader";
 import SiteFooter from "./components/SiteFooter";
@@ -33,6 +37,10 @@ export default function App() {
       <Routes>
         <Route element={<PublicLayout />}>
           <Route path="/" element={<Home />} />
+          <Route path="/tonics" element={<Tonics />} />
+          <Route path="/tonics/:id" element={<TonicPage />} />
+          <Route path="/how-to-order" element={<HowToOrder />} />
+          <Route path="/contact" element={<Contact />} />
           {/* An address the site does not have: keep this the last route. */}
           <Route path="*" element={<NotFound />} />
         </Route>
