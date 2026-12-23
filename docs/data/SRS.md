@@ -107,6 +107,9 @@ Behaviour:
 | AC-19 | The seed | `GET /v1/tonics?colour=red` | 422 naming `colour` |
 | AC-20 | No session | `GET /v1/tonics`, `GET /v1/shop/an-tra` | 200 for both |
 | AC-21 | The seed | `GET /v1/faqs?topic=delivery` | Three questions in position order |
+| AC-22 | The seed | `GET /v1/tonics?q=lotus` | `total` 1: Lotus heart only (Mixed box holds "Lotus heart" only in its `ingredients` list, which the default search does not read) |
+| AC-23 | The seed | `GET /v1/tonics?q=in_stock`, then `?q=2026` | `total` 0 for both (`stock` and `updated_at` are not default searched fields) |
+| AC-24 | The seed | `GET /v1/tonics?q=in_stock&search=stock` | `total` 5 (a field named in `search=` is searched) |
 
 **Failure, boundary and permission behaviour**
 
