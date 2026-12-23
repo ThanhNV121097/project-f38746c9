@@ -1,3 +1,56 @@
 {
-  "collections": {}
+  "collections": {
+    "tonics": {
+      "label": "Tonics",
+      "fields": [
+        {"key": "name", "label": "Name", "type": "text", "required": true, "max": 60, "section": "Basics"},
+        {"key": "image", "label": "Photograph", "type": "image", "required": true, "section": "Basics"},
+        {"key": "need", "label": "What it is for", "type": "text", "required": true, "section": "Basics", "options": [["cold", "A cold"], ["sleep", "Sleep"], ["digestion", "Digestion"], ["slump", "Afternoon slump"], ["all", "All five"]]},
+        {"key": "purpose", "label": "Its one plain purpose", "type": "text", "required": true, "max": 60, "section": "Basics", "hint": "Said the way it is printed on the jar: For sleeping better."},
+        {"key": "summary", "label": "One line for the card", "type": "text", "max": 140, "section": "Basics"},
+        {"key": "price", "label": "Price", "type": "price", "currency": "VND", "required": true, "section": "Selling"},
+        {"key": "days", "label": "Days a jar lasts", "type": "number", "required": true, "section": "Selling", "hint": "At the dose printed on the jar."},
+        {"key": "days_note", "label": "Note on the days", "type": "text", "max": 60, "section": "Selling"},
+        {"key": "stock", "label": "Stock", "type": "text", "required": true, "section": "Selling", "options": [["in_stock", "In stock"], ["out_of_stock", "Out of stock"]], "hint": "Mark it out of stock when a batch runs out; it stays on the site with this label."},
+        {"key": "next_batch_date", "label": "Next batch ready", "type": "text", "max": 10, "section": "Selling", "hint": "A date such as 2027-01-08. Leave empty if you do not know yet."},
+        {"key": "jar", "label": "Jar size", "type": "text", "max": 30, "section": "On the jar"},
+        {"key": "pack", "label": "What you get", "type": "text", "max": 60, "section": "On the jar"},
+        {"key": "ingredients", "label": "What is in it, most first", "type": "list", "section": "On the jar"},
+        {"key": "dose", "label": "How much", "type": "text", "max": 60, "section": "On the jar"},
+        {"key": "water", "label": "In what", "type": "text", "max": 80, "section": "On the jar"},
+        {"key": "when", "label": "When", "type": "text", "max": 60, "section": "On the jar"},
+        {"key": "keeping", "label": "How long it keeps", "type": "text", "max": 140, "section": "On the jar"},
+        {"key": "not_for", "label": "Who should not take it", "type": "text", "max": 140, "section": "On the jar"},
+        {"key": "taste", "label": "How it tastes", "type": "text", "max": 100, "section": "On the jar"},
+        {"key": "description", "label": "About this tonic", "type": "longtext", "max": 500, "section": "On the jar"},
+        {"key": "image_back", "label": "Second photograph", "type": "image", "section": "Pictures"},
+        {"key": "position", "label": "Order on the site", "type": "number", "hidden": true, "section": "Pictures"},
+        {"key": "_invented", "label": "Made up", "type": "list", "hidden": true, "section": "Pictures"},
+        {"key": "updated_at", "label": "Last changed", "type": "text", "readonly": true, "max": 40, "section": "Pictures"}
+      ]
+    },
+    "faqs": {
+      "label": "Questions",
+      "fields": [
+        {"key": "question", "label": "Question", "type": "text", "required": true, "max": 120},
+        {"key": "topic", "label": "Topic", "type": "text", "required": true, "options": [["ordering", "Ordering"], ["delivery", "Delivery"], ["keeping", "Keeping"], ["safety", "Who it is for"]]},
+        {"key": "answer", "label": "Answer", "type": "longtext", "required": true, "max": 500},
+        {"key": "position", "label": "Order on the site", "type": "number", "hidden": true},
+        {"key": "updated_at", "label": "Last changed", "type": "text", "readonly": true, "max": 40}
+      ]
+    },
+    "shop": {
+      "label": "Shop details",
+      "fields": [
+        {"key": "reply_hours", "label": "Hours to a reply, at most", "type": "number", "required": true, "section": "Messages"},
+        {"key": "hanoi_days", "label": "Days to a door in Hanoi", "type": "number", "required": true, "section": "Delivery"},
+        {"key": "hanoi_fee", "label": "Delivery fee in Hanoi", "type": "price", "currency": "VND", "required": true, "section": "Delivery"},
+        {"key": "free_from", "label": "Free delivery in Hanoi from", "type": "price", "currency": "VND", "section": "Delivery"},
+        {"key": "elsewhere", "label": "Elsewhere in Vietnam", "type": "text", "max": 160, "section": "Delivery"},
+        {"key": "pickup", "label": "Collecting in Hanoi", "type": "text", "max": 160, "section": "Delivery"},
+        {"key": "payment", "label": "How people pay", "type": "text", "max": 160, "section": "Delivery"},
+        {"key": "updated_at", "label": "Last changed", "type": "text", "readonly": true, "max": 40, "section": "Messages"}
+      ]
+    }
+  }
 }

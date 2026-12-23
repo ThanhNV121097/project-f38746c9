@@ -23,12 +23,14 @@ import { useCollection, type Filter } from "../data";
  * It draws nothing at all when there is nothing else — no heading over an
  * empty row — and never the record itself.
  */
-export default function RelatedRow<T extends { id: string }>({ collection, exclude, where, max = 4, title, children, className = "" }: {
+export default function RelatedRow<T extends { id: string }>({ collection, exclude, where, max = 4, phone = 2, title, children, className = "" }: {
   collection: string;
   /** The record whose page this is. */
   exclude?: string;
   where?: Record<string, Filter | undefined>;
   max?: Columns;
+  /** Cards across a phone: two by default, one where each carries a long name. */
+  phone?: 1 | 2;
   title?: ReactNode;
   children: (row: T) => ReactNode;
   className?: string;
@@ -43,7 +45,7 @@ export default function RelatedRow<T extends { id: string }>({ collection, exclu
   return (
     <section data-block="related" className={`flex flex-col gap-[var(--space-8)] ${className}`}>
       {title}
-      <Grid max={max}>
+      <Grid max={max} phone={phone}>
         {/* h-full: the grid stretches each cell to its row, and a card whose own
             h-full met an auto-height wrapper here ended at its own height
             (card-ragged on every product page of run a1fd7e47). */}

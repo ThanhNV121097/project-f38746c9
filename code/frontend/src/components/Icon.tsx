@@ -7,6 +7,7 @@ import {
   SlidersHorizontal, Sparkles, Star, Store, Sun, Tag, Trash2, Truck, User, Users, Utensils, Wallet, Wifi, X, Zap,
   Boxes, CalendarCheck, ChartColumn, Copy, FileText, Folder, Images, Inbox, LayoutDashboard, LogIn, Navigation, Newspaper,
   Pencil, Printer, Receipt, RefreshCw, Save, Send, Settings, TicketPercent, TrendingUp, Upload,
+  Droplet, Sparkle, Thermometer,
   type LucideIcon,
 } from "lucide-react";
 
@@ -44,6 +45,8 @@ const ICONS = {
   dashboard: LayoutDashboard, orders: Receipt, inventory: Boxes, bookings: CalendarCheck, inbox: Inbox, posts: Newspaper,
   folder: Folder, pages: FileText, media: Images, discount: TicketPercent, reports: ChartColumn, growth: TrendingUp,
   cog: Settings,
+  // a jar's own page: the spark of the black band, the dose, the water
+  spark: Sparkle, dose: Droplet, temperature: Thermometer,
   // theme
   light: Sun, dark: Moon,
 } satisfies Record<string, LucideIcon>;

@@ -1,0 +1,14 @@
+[
+  {
+    "id": "an-tra",
+    "_source": "assumed",
+    "reply_hours": 24,
+    "hanoi_days": 2,
+    "hanoi_fee": 25000,
+    "free_from": 300000,
+    "elsewhere": "By post to anywhere in Vietnam, three to five days. The fee depends on where, and it is in our reply.",
+    "pickup": "Collect in Hanoi by arrangement. We send the pick-up address when we confirm your order.",
+    "payment": "Pay when it arrives, or by transfer. We send our account details when we confirm your order.",
+    "updated_at": "2026-12-20T10:30:00+07:00"
+  }
+]

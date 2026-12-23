@@ -1,17 +1,18 @@
-import { useState, type FormEvent, type ReactNode } from "react";
+import { useRef, useState, type FormEvent, type ReactNode } from "react";
 import { T, useContent } from "../editable";
 import { canSend, sendEnquiry } from "../site";
-import { MAX_LENGTH } from "../lib/forms";
+import { MAX_LENGTH, focusFirstInvalid } from "../lib/forms";
+import Icon from "./Icon";
 
 /**
  * The contact form. What a customer sends reaches the owner in Agent Team
  * (src/site.ts), so this form is never decoration: keep it wherever the site
  * asks people to get in touch. `fields` adds a booking's own questions —
- * [{ key: "date", type: "date" }, { key: "people", type: "number" }] — each
- * labelled by contact.form.fields.<key> in content.json.
+ * [{ key: "date", type: "date" }] — each labelled by contact.form.fields.<key>.
  *
- * Its words are content.json's contact.form.*. Style it to the design; keep
- * the fields, the hidden "website" trap and the three states.
+ * `tone="dark"` draws it on the black band (white serif ground, peach pill);
+ * `defaults` fills what a visitor has already told us, such as the jar they
+ * came from. Its words are content.json's contact.form.*.
  */
 export interface FormField {
   key: string;
@@ -20,13 +21,24 @@ export interface FormField {
 
 type State = "idle" | "sending" | "sent" | "failed";
 
-export default function ContactForm({ fields = [], className = "" }: { fields?: FormField[]; className?: string }) {
+export default function ContactForm({ fields = [], className = "", tone = "light", defaults = {} }: {
+  fields?: FormField[];
+  className?: string;
+  tone?: "light" | "dark";
+  defaults?: Record<string, string>;
+}) {
   const [state, setState] = useState<State>("idle");
   const [problem, setProblem] = useState("");
   const offline = useContent("contact.form.offline");
+  const form = useRef<HTMLFormElement>(null);
+  const dark = tone === "dark";
 
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (!e.currentTarget.checkValidity()) {
+      focusFirstInvalid(form.current);
+      return;
+    }
     const data = new FormData(e.currentTarget);
     const value = (k: string) => String(data.get(k) ?? "").trim();
     const details: Record<string, string> = {};
@@ -42,35 +54,47 @@ export default function ContactForm({ fields = [], className = "" }: { fields?: 
   }
 
   if (state === "sent") {
-    return <T k="contact.form.sent" as="p" className={`text-lg ${className}`} />;
+    return (
+      <p role="status" className={`flex items-start gap-3 text-lg ${className}`}>
+        <Icon name="done" size={24} className={dark ? "text-spark" : "text-ink"} />
+        <T k="contact.form.sent" />
+      </p>
+    );
   }
-  // border-field, not border-line: --line is a section hairline meant to be
-  // nearly invisible, and a field that borrows it has no edge a reader can
-  // find. The walk measures this (field-edge) and one run reported it ten
-  // times — every input on the site.
-  const input = "w-full rounded border border-field bg-ground px-4 py-3 text-ink";
+  // border-field, not border-line: --line is a hairline meant to be nearly
+  // invisible, and a field that borrows it has no edge a reader can find.
+  const input = dark
+    ? "w-full appearance-none rounded-sm border border-field bg-ground/10 px-4 py-3 text-ground"
+    : "w-full appearance-none rounded-sm border border-field bg-surface px-4 py-3 text-ink";
+  const button = dark ? "bg-accent text-accent-ink hover:bg-accent-soft" : "bg-ink text-surface hover:bg-ink-soft";
   return (
-    <form onSubmit={(e) => void submit(e)} className={`flex flex-col gap-4 ${className}`}>
-      <Field k="name"><input name="name" autoComplete="name" required maxLength={MAX_LENGTH.name} className={input} /></Field>
-      <Field k="reply_to"><input name="reply_to" autoComplete="tel" required maxLength={MAX_LENGTH.email} className={input} /></Field>
+    <form ref={form} noValidate onSubmit={(e) => void submit(e)} className={`flex flex-col gap-4 ${className}`}>
+      <Field k="name" dark={dark}><input id="contact-name" name="name" autoComplete="name" required maxLength={MAX_LENGTH.name} className={input} /></Field>
+      <Field k="reply_to" dark={dark}><input id="contact-reply_to" name="reply_to" autoComplete="tel" required maxLength={MAX_LENGTH.email} className={input} /></Field>
       {fields.map((f) => (
-        <Field key={f.key} k={`fields.${f.key}`}><input name={f.key} type={f.type ?? "text"} maxLength={MAX_LENGTH.text} className={input} /></Field>
+        <Field key={f.key} k={`fields.${f.key}`} dark={dark}>
+          <input name={f.key} type={f.type ?? "text"} defaultValue={defaults[f.key]} maxLength={MAX_LENGTH.text} className={input} />
+        </Field>
       ))}
-      <Field k="message"><textarea name="message" rows={4} maxLength={MAX_LENGTH.message} className={input} /></Field>
+      <Field k="message" dark={dark}>
+        <textarea id="contact-message" name="message" rows={4} required defaultValue={defaults.message} maxLength={MAX_LENGTH.message} className={input} />
+      </Field>
       <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px] h-px w-px opacity-0" />
-      {state === "failed" && <p role="alert" className="text-sm text-ink">{problem}</p>}
-      {!canSend && <p className="text-sm text-ink-soft">{offline}</p>}
-      <button type="submit" disabled={state === "sending"} className="self-start rounded bg-accent px-6 py-3 text-accent-ink disabled:opacity-60">
+      {state === "failed" && <p role="alert" className="text-sm">{problem}</p>}
+      {!canSend && <p className={`text-sm ${dark ? "text-ground/70" : "text-ink-soft"}`}>{offline}</p>}
+      <button type="submit" data-testid="contact-submit" disabled={state === "sending"}
+        className={`inline-flex h-10 items-center gap-2 self-start rounded-full px-5 text-sm font-medium transition-colors disabled:opacity-60 ${button}`}>
+        <Icon name="send" size={16} />
         <T k={state === "sending" ? "contact.form.sending" : "contact.form.send"} />
       </button>
     </form>
   );
 }
 
-function Field({ k, children }: { k: string; children: ReactNode }) {
+function Field({ k, dark, children }: { k: string; dark: boolean; children: ReactNode }) {
   return (
     <label className="flex flex-col gap-2 text-sm">
-      <T k={`contact.form.${k}`} className="text-ink-soft" />
+      <T k={`contact.form.${k}`} className={dark ? "text-ground/70" : "text-ink-soft"} />
       {children}
     </label>
   );
