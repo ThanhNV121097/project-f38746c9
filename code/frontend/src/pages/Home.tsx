@@ -32,7 +32,7 @@ export default function Home() {
     <>
       <section className="overflow-x-clip">
         <div className="mx-auto max-w-page px-[var(--gutter)] pb-16 pt-6 lg:pb-20 lg:pt-8">
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,440px)_minmax(0,1fr)] lg:gap-12">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,440px)_minmax(0,1fr)] lg:gap-12">
           <div className="flex flex-col justify-between gap-10 lg:py-2">
             <div>
               <SplitHeading k="hero.headline" as="h1" className="text-[length:var(--size-h1)] leading-[1.1]" />
@@ -45,10 +45,10 @@ export default function Home() {
               </Link>
             </div>
           </div>
-          <div className="lg:-mr-[calc(max(var(--gutter),(100vw_-_1200px)/2_+_var(--gutter))_+_24px)]">
+          <div className="min-w-0">
             <div className="grid h-[340px] grid-cols-12 grid-rows-2 gap-3 sm:h-[420px] sm:gap-4 lg:h-[576px] lg:grid-rows-[340px_220px]">
-              <Tile src="/images/hero-jar.webp" alt={tiles.jar} className="col-span-7 lg:col-span-8" />
-              <div className="col-span-5 flex flex-col justify-between rounded bg-accent-soft lg:col-span-4 lg:pr-12 p-3 sm:p-6">
+              <Tile src="/images/hero-jar.webp" alt={tiles.jar} className="col-span-7" />
+              <div className="col-span-5 flex min-w-0 flex-col justify-between rounded bg-accent-soft p-3 sm:p-6">
                 <Icon name="spark" size={26} />
                 <div>
                   <T k="hero.tile.title" as="p" className="font-display text-base leading-tight sm:text-2xl" />
@@ -59,8 +59,8 @@ export default function Home() {
                   </ul>
                 </div>
               </div>
-              <Tile src="/images/hero-cup.webp" alt={tiles.cup} className="col-span-5 lg:col-span-4" />
-              <Tile src="/images/hero-herbs.webp" alt={tiles.herbs} className="col-span-7 lg:col-span-8" />
+              <Tile src="/images/hero-cup.webp" alt={tiles.cup} className="col-span-5" />
+              <Tile src="/images/hero-herbs.webp" alt={tiles.herbs} className="col-span-7" />
             </div>
           </div>
         </div>
