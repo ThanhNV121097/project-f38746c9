@@ -19,7 +19,7 @@ export default function MenuToggle({ open, onToggle, className = "" }: { open: b
       title={label}
       className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--radius-pill)] text-ink transition-colors hover:bg-surface ${className}`}
     >
-      {open ? <X aria-hidden="true" size={22} strokeWidth={1.75} /> : <Menu aria-hidden="true" size={22} strokeWidth={1.75} />}
+      {open ? <X aria-hidden="true" size={20} strokeWidth={1.75} /> : <Menu aria-hidden="true" size={20} strokeWidth={1.75} />}
     </button>
   );
 }
