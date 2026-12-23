@@ -63,10 +63,10 @@ export default function HowToOrder() {
         <section className="bg-accent text-accent-ink">
           <div className="mx-auto grid max-w-page items-end gap-12 px-[var(--gutter)] py-16 lg:grid-cols-[1.15fr_1fr] lg:gap-16 lg:py-24">
             <T k="pages.order.band" as="p" className="max-w-[26ch] font-display text-[length:var(--size-statement)] leading-[1.2]" />
-            <div className="grid grid-cols-3 gap-4 sm:gap-6">
+            <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-6">
               <Numeral value={shop.reply_hours} caption={<T k="pages.order.figures.reply" />} />
               <Numeral value={shop.hanoi_days} caption={<T k="pages.order.figures.days" />} />
-              <Numeral value={formatPrice(shop.free_from)} count={false} caption={<T k="pages.order.figures.free" />} />
+              <Numeral className="col-span-2 sm:col-span-1" value={formatPrice(shop.free_from)} count={false} caption={<T k="pages.order.figures.free" />} />
             </div>
           </div>
         </section>
@@ -108,7 +108,7 @@ export default function HowToOrder() {
         <div className="mx-auto grid max-w-page gap-12 px-[var(--gutter)] py-16 lg:grid-cols-12 lg:gap-16 lg:py-24">
           <div className="lg:col-span-4">
             <T k="pages.order.questions_heading" as="h2" className="max-w-[12ch] text-[length:var(--size-h2)] leading-[1.1]" />
-            <T k="pages.order.questions_line" as="p" className="mt-4 max-w-[34ch]" />
+            <T k="pages.order.questions_line" as="p" className="mt-6 max-w-[34ch]" />
             <Pill to="/contact" icon="chat" className="mt-8"><T k="pages.order.ask" /></Pill>
           </div>
           <ol className="border-b border-ink lg:col-span-8">
