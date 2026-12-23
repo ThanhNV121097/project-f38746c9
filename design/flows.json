@@ -16,10 +16,10 @@
     "steps": [
       {"action": "open", "path": "/"},
       {"action": "expect", "selector": "[data-testid='home-contact-band']", "text": "Message"},
-      {"action": "type", "selector": "[data-testid='home-contact-band'] input[name='name']", "value": "Lan"},
-      {"action": "type", "selector": "[data-testid='home-contact-band'] input[name='reply_to']", "value": "lan@example.com"},
-      {"action": "type", "selector": "[data-testid='home-contact-band'] textarea[name='message']", "value": "One jar of ginger and honey, please."},
-      {"action": "click", "selector": "[data-testid='home-contact-band'] button[type='submit']"},
+      {"action": "type", "selector": "#contact-name", "value": "Lan"},
+      {"action": "type", "selector": "#contact-reply_to", "value": "lan@example.com"},
+      {"action": "type", "selector": "#contact-message", "value": "One jar of ginger and honey, please."},
+      {"action": "click", "selector": "[data-testid='contact-submit']"},
       {"action": "expect", "selector": "[data-testid='home-contact-band']", "text": "message"}
     ]
   },
