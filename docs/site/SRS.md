@@ -183,7 +183,7 @@ Behaviour:
 | AC-5 | Lotus heart | The tabs are read | Three tabs About, Keeping it, Who should not each show their text; About also shows "Tastes: Green and bitter at first, then sweet" |
 | AC-6 | A tonic with an empty `keeping` and an empty `not_for` | Its page loads | Only the About content shows and no tab bar is drawn |
 | AC-7 | An in-stock tonic | The status is read | `stock-status` reads "In stock today" and `order-button` reads "Message to order" |
-| AC-8 | `/tonics/mixed-box` | The status is read | `stock-status` reads "Out of stock" and "next batch about 08/01/2027"; `order-button` reads "Tell me when it is back" |
+| AC-8 | `/tonics/mixed-box` | The status is read | `stock-status` reads "Out of stock · next batch about 08/01/2027"; `order-button` reads "Tell me when it is back" |
 | AC-9 | An out-of-stock tonic with no next batch date | The status is read | "Out of stock" shows with no "next batch" text |
 | AC-10 | Lotus heart | The peach band is read | It reads "One jar of Lotus heart is 135.000 ₫. It lasts 16 days: about 8.438 ₫ a day." |
 | AC-11 | Lotus heart | `order-button` is pressed | The address is `/contact?tonic=lotus-heart` |
