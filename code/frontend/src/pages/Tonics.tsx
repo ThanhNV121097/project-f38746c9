@@ -57,7 +57,7 @@ export default function Tonics() {
         {found.items.length === 0 ? (
           <div className="mt-12 rounded bg-surface p-8">
             <T k="pages.tonics.empty" as="p" className="max-w-[44ch]" />
-            <button type="button" onClick={q.clear} className="mt-4 text-sm underline underline-offset-4"><T k="pages.tonics.clear" /></button>
+            <button type="button" onClick={q.clear} className="mt-4 inline-flex items-center gap-2 text-sm underline underline-offset-4"><Icon name="filter" size={16} /><T k="pages.tonics.clear" /></button>
           </div>
         ) : (
           <div className="mt-10 border-b border-line">
