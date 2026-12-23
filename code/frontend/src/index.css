@@ -97,6 +97,10 @@
      Chrome, it hyphenates words that would fit on the next line —
      "extraordinary", "beautifully" at 300-360px — which is exactly what
      word-broken counts. */
+  /* A number field is the site's own, never the system's: no spinner, no
+     native chrome. */
+  input[type="number"] { appearance: textfield; -moz-appearance: textfield; }
+  input[type="number"]::-webkit-inner-spin-button, input[type="number"]::-webkit-outer-spin-button { appearance: none; margin: 0; }
   h1, h2, h3, h4 { overflow-wrap: break-word; }
   h1, h2, h3 { font-family: var(--font-display), system-ui, sans-serif; font-weight: var(--weight-display); letter-spacing: var(--tracking-display); line-height: 1.04; margin: 0; text-wrap: balance; }
   img { max-width: 100%; height: auto; display: block; }
