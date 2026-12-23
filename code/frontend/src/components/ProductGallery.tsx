@@ -17,10 +17,13 @@ import ProductImage, { type Aspect } from "./ProductImage";
  * under it: the part never invents a second photograph the record does not
  * have.
  */
-export default function ProductGallery({ images, alt, aspect = "4/5", className = "" }: {
+export default function ProductGallery({ images, alt, aspect = "4/5", fill = false, className = "" }: {
   images: readonly (string | null | undefined)[];
   alt: string;
   aspect?: Aspect;
+  /** From 1024px the large picture takes whatever height the column beside it
+   *  sets, so the thumbnails end where that column ends. */
+  fill?: boolean;
   className?: string;
 }) {
   const shown = images.filter((s): s is string => Boolean(s));
@@ -29,11 +32,12 @@ export default function ProductGallery({ images, alt, aspect = "4/5", className 
   return (
     <div data-block="gallery" className={`flex flex-col gap-3 ${className}`}>
       {/* Looked INTO under the pointer, at twice its size (src/motion). */}
-      <div data-lens="">
-        <ProductImage src={current} alt={alt} aspect={aspect} eager />
+      <div data-lens="" className={fill ? "lg:min-h-0 lg:flex-1" : ""}>
+        <ProductImage src={current} alt={alt} aspect={aspect} eager className={fill ? "lg:h-full" : ""}
+          sizes="(min-width: 1024px) 50vw, 100vw" />
       </div>
       {shown.length > 1 && (
-        <div className="flex flex-wrap gap-2" role="group" aria-label="More pictures">
+        <div className="flex shrink-0 flex-wrap gap-2" role="group" aria-label="More pictures">
           {shown.map((src, i) => (
             <button
               key={src}
