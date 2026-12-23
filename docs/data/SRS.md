@@ -233,7 +233,7 @@ Behaviour:
 | AC-9 | The owner presses "Mark out of stock" on the admin list | The overview in the same app is read | The "Out of stock" count and the jar's badge have changed without a reload |
 | AC-10 | A write is refused with 422 "name is at most 60 characters" | `saveRecord` | It throws an Error with that message, shown by the screen as "It was not saved (…). Nothing was changed; try again." |
 | AC-11 | The API is slow (1.2 s) | The page opens | The content is hidden until the requests end (at most 1.5 s), then appears whole and nothing moves |
-| AC-12 | Any collection | `useRecord("tonics", "nothing")` | `item` is undefined after loading, `error` is not set to a crash, and the tonic page shows "That jar is not here" |
+| AC-12 | Any collection | `useRecord("tonics", "nothing")` | `item` is undefined and `loading` is false once the 404 has answered, and the tonic page shows "That jar is not here" |
 | AC-13 | The owner adds a tonic with a photograph | `uploadPicture` then `saveRecord` | The url from the upload is the stored `image` |
 | AC-14 | The API cannot be reached | A list loads | `error` is set and `items` stays as it was; no component changes are needed |
 
