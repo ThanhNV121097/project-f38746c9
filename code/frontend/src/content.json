@@ -151,11 +151,13 @@
         "in_stock": "In stock",
         "messages_note": "Messages sent from the site's form arrive in Agent Team, not here.",
         "next": "Next batch",
-        "none_note": "When a batch runs out, mark the jar out of stock and it stays on the site with that label.",
-        "none_title": "Every jar is in stock",
-        "open": "Open",
+        "all_tonics": "All tonics",
+        "jars_empty_note": "Add the first one with its photograph.",
+        "jars_empty_title": "No tonics yet",
+        "jars_note": "Tap the button when a batch runs out. The jar stays on the site, marked out of stock.",
+        "jars_panel": "Your jars",
+        "lede": "Look after the six here: mark a jar out of stock when a batch runs out, change a price, or add a new tonic.",
         "out_of_stock": "Out of stock",
-        "out_panel": "Out of stock now",
         "questions": "Questions on the site",
         "title": "Overview",
         "tonics": "Tonics"
@@ -191,6 +193,8 @@
         "mark_in": "Mark back in stock",
         "mark_out": "Mark out of stock",
         "search": "Search tonics",
+        "state_in": "In stock",
+        "state_out": "Out of stock",
         "stock_note": "To mark this jar out of stock, change Stock on the Selling tab and save. Add the date of the next batch if you know it.",
         "title": "Tonics"
       }
@@ -237,7 +241,7 @@
       "description": "Order An Trà jars by message: tell us which jar and how many, we confirm stock and the total, then deliver in Hanoi or post anywhere in Vietnam.",
       "figures": {
         "days": "days to a door in Hanoi",
-        "free": "and delivery in Hanoi is free",
+        "free": "order total, delivered free in Hanoi",
         "reply": "hours to a reply, at most"
       },
       "heading": "Order by message.",
