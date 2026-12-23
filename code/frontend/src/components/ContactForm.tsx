@@ -69,15 +69,15 @@ export default function ContactForm({ fields = [], className = "", tone = "light
   const button = dark ? "bg-accent text-accent-ink hover:bg-accent-soft" : "bg-ink text-surface hover:bg-ink-soft";
   return (
     <form ref={form} noValidate onSubmit={(e) => void submit(e)} className={`flex flex-col gap-4 ${className}`}>
-      <Field k="name" dark={dark}><input name="name" autoComplete="name" required maxLength={MAX_LENGTH.name} className={input} /></Field>
-      <Field k="reply_to" dark={dark}><input name="reply_to" autoComplete="tel" required maxLength={MAX_LENGTH.email} className={input} /></Field>
+      <Field k="name" dark={dark}><input id="contact-name" name="name" autoComplete="name" required maxLength={MAX_LENGTH.name} className={input} /></Field>
+      <Field k="reply_to" dark={dark}><input id="contact-reply_to" name="reply_to" autoComplete="tel" required maxLength={MAX_LENGTH.email} className={input} /></Field>
       {fields.map((f) => (
         <Field key={f.key} k={`fields.${f.key}`} dark={dark}>
           <input name={f.key} type={f.type ?? "text"} defaultValue={defaults[f.key]} maxLength={MAX_LENGTH.text} className={input} />
         </Field>
       ))}
       <Field k="message" dark={dark}>
-        <textarea name="message" rows={4} required defaultValue={defaults.message} maxLength={MAX_LENGTH.message} className={input} />
+        <textarea id="contact-message" name="message" rows={4} required defaultValue={defaults.message} maxLength={MAX_LENGTH.message} className={input} />
       </Field>
       <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px] h-px w-px opacity-0" />
       {state === "failed" && <p role="alert" className="text-sm">{problem}</p>}
