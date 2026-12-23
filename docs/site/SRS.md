@@ -142,7 +142,7 @@ Behaviour:
 | AC-10 | The Mixed box is out of stock | Its row is read | It carries the "Out of stock" tag and its button reads "Tell me when it is back"; the button of an in-stock jar reads "Message to order" |
 | AC-11 | The visitor presses "Message to order" on Lotus heart | The page changes | The address is `/contact?tonic=lotus-heart` |
 | AC-12 | A filter is on | The comparison table is read | It still lists all six tonics with Days, Price and A day |
-| AC-13 | A tonic with days 0 | Its table row is read | The "A day" cell shows the formatted zero price and the page does not fail |
+| AC-13 | Frontend component test with a mocked tonic record whose `days` is 0 (no path through the product creates one: DATA-003 refuses `days` below 1, so this is a guard against a record changed straight in the database, and is not run against the running site) | The comparison table row is rendered | The "A day" cell shows the formatted zero price and nothing throws |
 | AC-14 | The visitor at 390px | The table is read | The "For" column is hidden and the table scrolls inside its own box, not the page |
 
 **Failure, boundary and permission behaviour**
