@@ -98,7 +98,7 @@ Behaviour:
 | AC-10 | The seed | `GET /v1/tonics?q=GINGER` | Ginger and honey only (the mixed box holds "Ginger and honey" only in its ingredients list, which the default search does not read) |
 | AC-11 | A record holding "Cửa Lò" in a searched text field | `q=cua lo` and `q=CỬA` | The record is returned by both |
 | AC-12 | The seed | `GET /v1/tonics?q=honey&search=name` | Only records whose name holds "honey" |
-| AC-13 | A tonic added with 12 other tonics present, one on each page | `q=` names the one on page 2, limit 12 | It is found on page 1 of the results (search runs over all records, not the loaded page) |
+| AC-13 | 13 tonics exist and the 13th, on page 2 of a plain list, is named "Zinnia" | `GET /v1/tonics?q=zinnia&limit=12` | `total` 1 and Zinnia is the only item on page 1 (search runs over all records, not over a page) |
 | AC-14 | The seed | `GET /v1/tonics?sort=-price` | Mixed box, lotus heart, artichoke, cinnamon, ginger and honey, chrysanthemum |
 | AC-15 | The owner has just saved cinnamon | `GET /v1/tonics?sort=-updated_at` | Cinnamon is first |
 | AC-16 | The seed | `GET /v1/tonics` with no sort after the owner changes cinnamon's price | The order is still the position order |
