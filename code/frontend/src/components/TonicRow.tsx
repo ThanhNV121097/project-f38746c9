@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { T } from "../editable";
+import { T, useContent } from "../editable";
 import { formatPrice } from "../lib/format";
 import { inStock, needLabel, pricePerDay, type Tonic } from "../lib/tonics";
 import DayMeter from "./DayMeter";
@@ -13,6 +13,7 @@ import ProductImage from "./ProductImage";
  */
 export default function TonicRow({ tonic }: { tonic: Tonic }) {
   const out = !inStock(tonic);
+  const dayWord = useContent<string>(tonic.days === 1 ? "units.day" : "units.days");
   const perDay = pricePerDay(tonic.price, tonic.days);
   const figure = "font-display text-[length:var(--size-figure)] leading-none lining-nums tabular-nums";
   const caption = "text-[length:var(--size-small)] text-ink-soft";
@@ -51,7 +52,7 @@ export default function TonicRow({ tonic }: { tonic: Tonic }) {
             <dd className={figure}>{formatPrice(tonic.price)}</dd>
           </div>
         </dl>
-        <DayMeter days={tonic.days} label={`${tonic.days}`} className="mt-5" />
+        <DayMeter days={tonic.days} label={`${tonic.days} ${dayWord}`} className="mt-5" />
         <div className="mt-6 flex flex-wrap items-center gap-3">
           <Pill to={`/tonics/${tonic.id}`} end="arrow"><T k="pages.tonics.open" /></Pill>
           <Pill to={`/contact?tonic=${tonic.id}`} kind="line" icon="chat"><T k={out ? "pages.tonic.waitlist" : "pages.tonic.order"} /></Pill>
