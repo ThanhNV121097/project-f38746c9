@@ -15,7 +15,7 @@ import TonicCard from "../components/TonicCard";
 /** A photograph tile of the hero's cluster: radius 20, the picture drifting inside it. */
 function Tile({ src, alt, className }: { src: string; alt: string; className: string }) {
   return (
-    <div className={`relative overflow-hidden rounded ${className}`}>
+    <div className={`relative overflow-hidden rounded bg-wash ${className}`}>
       <Picture src={src} alt={alt} motion="parallax" loading="eager" className="absolute inset-0 h-full w-full object-cover" />
     </div>
   );
