@@ -68,6 +68,7 @@ Behaviour:
 | AC-11 | The repository and the page source | Searched for the owner's email and password | Neither is found in any file, response body, log or local storage |
 | AC-12 | The owner has a session | `/admin/sign-in` loads | "Signed in as <email>." and "Continue" show; "Continue" goes to `/admin` |
 | AC-13 | The page | "Back to the site" and the wordmark are pressed | Each goes to `/` |
+| AC-14 | Five wrong attempts sent with `X-Forwarded-For: 203.0.113.5`, all through the same proxy | A sign-in with the right password is sent with `X-Forwarded-For: 203.0.113.9` | The owner is signed in (the limit counts the forwarded client, not the proxy); the same right password with `203.0.113.5` answers 429 |
 
 **Failure, boundary and permission behaviour**
 
