@@ -196,7 +196,10 @@ Behaviour:
 | AC-4 | The owner's session | A text file is posted as `file` | 422, nothing kept |
 | AC-5 | The owner's session | No `file` field | 422 |
 | AC-6 | The seed | `GET /v1/tonics/ginger-honey` | `image` is `/images/tonic-ginger-honey.webp` |
-| AC-7 | No storage host | A picture is uploaded | `url` is under `/v1/files/` and opens |
+| AC-7 | No storage host (a local run) | A picture is uploaded | `url` is under `/v1/files/` and opens |
+| AC-8 | The owner's session | A JPEG of exactly 5,242,880 bytes is posted | 200 with a `url` |
+| AC-9 | The owner's session | A JPEG of 5,242,881 bytes is posted | 413 with the sentence naming 5 MB; nothing is kept (no file on disk or at the storage host) |
+| AC-10 | The owner's session | A 6 MB file that is not a picture is posted | 413 (the size is checked before the type); nothing is kept |
 
 **Failure, boundary and permission behaviour**
 
