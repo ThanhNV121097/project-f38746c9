@@ -50,10 +50,10 @@ export default function TonicPage() {
           <span className="text-ink">{item.name}</span>
         </nav>
         <div className="mt-6 grid items-start gap-10 lg:grid-cols-12 lg:gap-14">
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-6">
             <p className="inline-flex h-7 items-center rounded-full bg-accent-soft px-3 text-[length:var(--size-small)]">{needLabel(item.need)}</p>
             <h1 className="mt-4 text-[length:var(--size-h1)] leading-[1.1]">{item.name}</h1>
-            <p className="mt-3 font-display text-[length:var(--size-h3)] leading-tight">{item.purpose}</p>
+            <p className="mt-6 font-display text-[length:var(--size-h3)] leading-tight">{item.purpose}</p>
             <p className="mt-4 max-w-[44ch] text-ink-soft">{item.summary}</p>
             <dl className="mt-8 flex items-end justify-between gap-x-4 border-t border-ink pt-5">
               <div data-testid="tonic-days" className="flex flex-col-reverse gap-2">
@@ -83,7 +83,7 @@ export default function TonicPage() {
               </p>
             </div>
           </div>
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-6">
             <ProductGallery images={[item.image, item.image_back]} alt={item.name} aspect="4/3" />
           </div>
         </div>
@@ -99,31 +99,30 @@ export default function TonicPage() {
                 <li key={name} className="border-t border-line py-4 font-display text-[length:var(--size-h3)] leading-tight">{name}</li>
               ))}
             </ul>
-            <ProductTabs className="mt-12" tabs={[
-              { label: <T k="pages.tonic.tabs.about" />, content: item.description && (<><p>{item.description}</p>{item.taste && <p className="mt-4 text-ink-soft"><T k="pages.tonic.tastes" />: {item.taste}</p>}</>) },
-              { label: <T k="pages.tonic.tabs.keeping" />, content: item.keeping && <p>{item.keeping}</p> },
-              { label: <T k="pages.tonic.tabs.safety" />, content: item.not_for && <p>{item.not_for}</p> },
-            ]} />
           </div>
-          <div>
-            <div className="rounded bg-surface p-6 sm:p-8">
+          <div className="h-full">
+            <div className="h-full rounded bg-surface p-6 sm:p-8">
               <T k="pages.tonic.on_jar" as="h2" className="text-[length:var(--size-h3)] leading-tight" />
               <SpecList className="mt-4" items={[
                 [<T key="a" k="pages.tonic.spec.jar" />, item.jar],
                 [<T key="b" k="pages.tonic.spec.pack" />, item.pack],
                 [<T key="c" k="pages.tonic.spec.lasts" />, <span key="c"><span className="tabular-nums">{item.days}</span> {dayWord}{item.days_note && <span className="block text-ink-soft">{item.days_note}</span>}</span>],
                 [<T key="d" k="pages.tonic.spec.per_day" />, <span key="d" className="tabular-nums">{formatPrice(perDay)}</span>],
-                [<T key="e" k="pages.tonic.spec.keeps" />, item.keeping],
               ]} />
             </div>
           </div>
+          <ProductTabs className="lg:col-span-2" tabs={[
+            { label: <T k="pages.tonic.tabs.about" />, content: item.description && (<><p>{item.description}</p>{item.taste && <p className="mt-4 text-ink-soft"><T k="pages.tonic.tastes" />: {item.taste}</p>}</>) },
+            { label: <T k="pages.tonic.tabs.keeping" />, content: item.keeping && <p>{item.keeping}</p> },
+            { label: <T k="pages.tonic.tabs.safety" />, content: item.not_for && <p>{item.not_for}</p> },
+          ]} />
         </div>
       </section>
 
       <section className="bg-ink text-ground">
         <div className="mx-auto grid max-w-page gap-12 px-[var(--gutter)] py-16 lg:grid-cols-12 lg:gap-16 lg:py-24">
           <div className="lg:col-span-5">
-            <div className="flex items-end gap-2 text-spark" aria-hidden="true"><Icon name="spark" size={30} /><Icon name="spark" size={16} /></div>
+            <div className="flex items-end gap-2 text-spark" aria-hidden="true"><Icon name="spark" size={24} /><Icon name="spark" size={24} /></div>
             <T k="pages.tonic.take.heading" as="h2" className="mt-6 text-[length:var(--size-h2)] leading-[1.1]" />
             <T k="pages.tonic.take.line" as="p" className="mt-4 max-w-[36ch] text-ground/70" />
           </div>
@@ -154,7 +153,7 @@ export default function TonicPage() {
       </section>
 
       <div className="mx-auto max-w-page px-[var(--gutter)] py-16 lg:py-24">
-        <RelatedRow<Tonic> collection="tonics" exclude={item.id} where={{ need: item.need }} max={3}
+        <RelatedRow<Tonic> collection="tonics" exclude={item.id} where={{ need: item.need }} max={3} phone={1}
           title={<T k="pages.tonic.next" as="h2" className="text-[length:var(--size-h2)] leading-[1.1]" />}>
           {(t) => <TonicCard tonic={t} />}
         </RelatedRow>
