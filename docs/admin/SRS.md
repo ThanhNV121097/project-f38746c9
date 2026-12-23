@@ -254,7 +254,7 @@ Behaviour:
 
 Behaviour:
 
-1. `/admin/questions`, titled "Questions", is a list with the search "Search questions", the filter "Topic" (Ordering, Delivery, Keeping, Who it is for), an "Add" button and the table of question, topic, answer, last changed, with the same add, edit, delete, empty and refusal behaviour as ADMIN-004. A question is at most 120 characters and an answer at most 500.
+1. `/admin/questions`, titled "Questions", is a list with the search "Search questions", the filter "Topic" (Ordering, Delivery, Keeping, Who it is for), an "Add" button and a table of Question, Topic and Last changed (the answer is edited in the dialog, not shown in the table), with the same add, edit, delete, empty and refusal behaviour as ADMIN-004. A question is at most 120 characters and an answer at most 500.
 2. `/admin/shop`, titled "Shop details", has two panels, "Delivery" (note "Shown on the how-to-order page.") with Days to a door in Hanoi, Delivery fee in Hanoi, Free delivery in Hanoi from, Elsewhere in Vietnam, Collecting in Hanoi and How people pay; and "Messages" (note "How fast a customer can expect an answer.") with Hours to a reply, at most, and Last changed (not editable). It opens with the stored values in the fields — never blank. "Save changes" saves the record and shows "Saved."; required fields (hours to a reply, days to a door, delivery fee) left empty show "<Label> is needed" and nothing is saved.
 3. A change shows on `/how-to-order` and on the pages reading the shop record the next time they load; a changed question shows in the how-to-order list.
 
