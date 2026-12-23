@@ -296,7 +296,7 @@ Behaviour:
 
 1. "Message us" is always available: the header button, the home hero link, the black band and every jar's order button lead to the form (SITE-006).
 2. The call and Zalo links (the round buttons below 1024px, the black band, the footer, the Contact page) are drawn only for the numbers the owner has entered in the Studio; the email, address and hours likewise. Until then the site gives only the form. The owner's answer to "which route should the order message go to (Zalo, Messenger or a phone number)" is an open question (§7).
-3. A number is written as a link with its digits and a leading + kept; a value with no digits draws nothing.
+3. A call link is `tel:` plus the number's digits with a leading + kept; a Zalo link is `https://zalo.me/` plus the number's digits only, with no "+" (zalo.me opens a chat from the plain number: `0901234567` or `84901234567`); a value with no digits draws nothing. The frontend's `digits()` in `ContactDock.tsx` serves the call links as it is; the four places that build a Zalo link (`ContactDock`, `ContactBand`, `SiteFooter`, `Contact`) strip the "+".
 
 **Acceptance criteria**
 
