@@ -81,7 +81,7 @@ export default function HowToOrder() {
         <section className="bg-accent text-accent-ink">
           <div className="mx-auto grid max-w-page items-end gap-12 px-[var(--gutter)] py-16 lg:grid-cols-[1.15fr_1fr] lg:gap-16 lg:py-24">
             <T k="pages.order.band" as="p" className="max-w-[26ch] font-display text-[length:var(--size-statement)] leading-[1.2]" />
-            <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-6">
+            <div className="grid grid-cols-2 gap-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.6fr)] sm:gap-6">
               <Numeral value={shop.reply_hours} caption={<T k="pages.order.figures.reply" />} />
               <Numeral value={shop.hanoi_days} caption={<T k="pages.order.figures.days" />} />
               <Numeral className="col-span-2 sm:col-span-1" small value={formatPrice(shop.free_from)} count={false} caption={<T k="pages.order.figures.free" />} />
