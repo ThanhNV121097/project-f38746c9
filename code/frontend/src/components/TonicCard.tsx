@@ -26,8 +26,8 @@ export default function TonicCard({ tonic, large = false }: { tonic: Tonic; larg
         </div>
         <div className="flex flex-1 flex-col gap-2 pt-5">
           <p className="text-[length:var(--size-small)] uppercase tracking-[0.12em] text-ink-soft">{needLabel(tonic.need)}</p>
-          <h3 className="line-clamp-2 min-w-0 break-words text-xl leading-[1.1] sm:text-[length:var(--size-h3)] decoration-1 underline-offset-4 group-hover:underline">{tonic.name}</h3>
-          <p className="line-clamp-2 text-sm text-ink-soft">{large ? tonic.summary : tonic.purpose}</p>
+          <h3 className="min-w-0 break-words text-xl leading-[1.1] sm:text-[length:var(--size-h3)] decoration-1 underline-offset-4 group-hover:underline">{tonic.name}</h3>
+          <p className="text-sm text-ink-soft">{large ? tonic.summary : tonic.purpose}</p>
           <div className="mt-auto flex items-end justify-between gap-4 border-t border-line pt-4">
             <p className="text-sm text-ink-soft">
               <span className="tabular-nums text-ink">{tonic.days}</span>{" "}
