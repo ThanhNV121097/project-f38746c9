@@ -7,7 +7,7 @@ import { formatPrice } from "../lib/format";
 import { countByNeed, fill, inStock, needOptions, pricePerDay, type Tonic } from "../lib/tonics";
 import ContactBand from "../components/ContactBand";
 import Icon from "../components/Icon";
-import TonicCard from "../components/TonicCard";
+import TonicRow from "../components/TonicRow";
 
 const pill = "inline-flex h-10 items-center gap-2 rounded-full border px-4 text-sm transition-colors";
 
@@ -22,7 +22,6 @@ export default function Tonics() {
     where: { need: need || undefined, stock: onlyInStock ? "in_stock" : undefined },
   });
   const counts = countByNeed(everything);
-  const lone = found.items.length % 2 === 1;
   const countWord = useContent<string>(found.total === 1 ? "pages.tonics.count_one" : "pages.tonics.count");
   const filterLabel = useContent<string>("pages.tonics.filter");
   return (
@@ -61,12 +60,8 @@ export default function Tonics() {
             <button type="button" onClick={q.clear} className="mt-4 text-sm underline underline-offset-4"><T k="pages.tonics.clear" /></button>
           </div>
         ) : (
-          <div className="mt-12 grid gap-x-6 gap-y-14 sm:grid-cols-2">
-            {found.items.map((t, i) => (
-              <div key={t.id} className={lone && i === found.items.length - 1 ? "sm:col-span-2 sm:mx-auto sm:w-[calc(50%-0.75rem)]" : ""}>
-                <TonicCard tonic={t} large />
-              </div>
-            ))}
+          <div className="mt-10 border-b border-line">
+            {found.items.map((t) => <TonicRow key={t.id} tonic={t} />)}
           </div>
         )}
       </section>
