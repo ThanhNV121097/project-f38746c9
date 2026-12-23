@@ -45,8 +45,8 @@ An Trà is six herbal tonics in glass jars, made in Hanoi. A visitor — usually
 
 `/tonics`
 - WHO ARRIVES: someone sent by a friend, choosing a jar by what they need ("I can't sleep"), on a phone; they want the price and the days next to each other.
-- THE FIRST SCREEN: the serif heading "The six" at 64 px with one line of intro, and under it the pills of needs with counts (All 6, Sleep 1, Digestion 1, A cold 1, Afternoon slump 2, All five 1). Below, the first row of large jar tiles is already in view at 1440×790.
-- THE LOOK: BLACK PILL BUTTON (the active need pill and every "Message to order"), TILE CLUSTER translated as 4/3 photograph tiles at radius 20 two to a row, PERIWINKLE BAND (celadon) holding a ruled side-by-side table of days, price and price per day.
+- THE FIRST SCREEN: the serif heading "The six" at 64 px with one line of intro on the left and, on the right, a peach-soft panel with two counted figures (jars shown, in stock today); under them the pills of needs with counts (All 6, A cold 1, Sleep 1, Digestion 1, Afternoon slump 2, All five 1). Below, the first jar — a large photograph beside its days, size, price and price a day — is already in view at 1440×790.
+- THE LOOK: BLACK PILL BUTTON (the active need pill and every "Open" / "Message to order"), TILE CLUSTER translated as one 4/3 photograph tile at radius 20 beside each jar's figures (the six read down one column), PERIWINKLE BAND (celadon) holding a ruled side-by-side table of days, price and price a day, INVERTED PAGE (the black closing band).
 - FROM WHAT YOU LOOKED AT: https://fangcha.vn/ (need chips with counts; need tag on the card; price beside the action), https://baymard.com/mcommerce-usability/benchmark/mobile-page-types/product-list (a list card carries enough to choose without opening it), https://dribbble.com/search/product-page (large picture beside figures).
 
 `/tonics/:id`
@@ -71,14 +71,14 @@ The management area (`/admin/*`) is an application, not a page of the site: Dash
 
 ## COMMITMENTS
 
-1. **Hero** (/, 1440): a two-line Playfair heading at 64 px, left; a short paragraph and one black 40 px pill under it; on the right the TILE CLUSTER — three photograph tiles of different widths at radius 20 in a 2×2 grid, the fourth cell a flat peach-soft tile with the line printed on every jar.
+1. **Hero** (/, 1440): a Playfair heading at 64 px, top left, with its short paragraph, and one black 40 px pill at the foot of the same column; on the right the TILE CLUSTER — three photograph tiles of different widths at radius 20 in a 2×2 grid, the fourth cell a flat peach-soft tile with the line printed on every jar — bleeding off the right edge of the screen.
 2. **Herb wordmark row** under the hero: the five herbs in grey serif, one line, each linking to its jar (in place of client logos).
 3. **PEACH BAND** full width in #F5C9B2: a 36 px serif statement left and three counted numerals right (tonics, longest-lasting jar in days, jars in stock today), all computed from the records.
 4. **"The six" tiles** on the home page: six radius-20 photograph tiles, 4/3, three across at 1440, each with a serif name, the days, the price right-aligned, and an "Out of stock" pill on any jar that has run out.
 5. **Celadon band** (the template's periwinkle, re-tinted): a numbered list 01–06 of needs with thin black rules between rows, each row naming its jar, its days and its price.
 6. **INVERTED PAGE** — a black contact band on the home page and a black form panel on /contact: white serif heading, honey-yellow spark icons, the message form inside it.
 7. **Black pill buttons**: every call to action is a 40 px full-radius pill in ink with 14 px white text (peach on the black band); the header's navigation is itself a white pill.
-8. **Days meter** on a tonic's page: one tick per day a jar lasts, filling one after another when it scrolls into view.
+8. **Days meter** on a tonic's page (and on each row of the list): one tick per day a jar lasts, filling one after another when it scrolls into view.
 9. **Lively motion**: hero heading words rise, hero photographs drift a few percent, the main button leans to the pointer, the band numerals count up, cards tilt and swap to a second photograph.
 10. **Out of stock is visible everywhere it matters**: a pill on the card, a line on the jar's page with the next batch date, and the button changes to "Tell me when it is back".
 11. **Owner's area**: `/admin/sign-in`, then a table of tonics with a Stock column and an Add form that takes a photograph; every collection (tonics, questions, shop details) has its screen.
