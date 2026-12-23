@@ -55,18 +55,18 @@ export default function TonicPage() {
             <h1 className="mt-4 text-[length:var(--size-h1)] leading-[1.1]">{item.name}</h1>
             <p className="mt-3 font-display text-[length:var(--size-h3)] leading-tight">{item.purpose}</p>
             <p className="mt-4 max-w-[44ch] text-ink-soft">{item.summary}</p>
-            <dl className="mt-8 flex flex-wrap items-end justify-between gap-x-8 gap-y-5 border-t border-ink pt-5">
-              <div data-testid="tonic-days">
-                <dt className="order-2 mt-1 text-[length:var(--size-small)] text-ink-soft"><T k="pages.tonic.fig.days" /></dt>
-                <dd className="font-display text-[length:var(--size-statement)] leading-none lining-nums tabular-nums">{item.days}</dd>
+            <dl className="mt-8 flex items-end justify-between gap-x-4 border-t border-ink pt-5">
+              <div data-testid="tonic-days" className="flex flex-col-reverse gap-2">
+                <dt className="text-[length:var(--size-small)] text-ink-soft"><T k="pages.tonic.fig.days" /></dt>
+                <dd className="font-display text-[length:var(--size-figure)] leading-none lining-nums tabular-nums">{item.days}</dd>
               </div>
-              <div>
-                <dt className="mt-1 text-[length:var(--size-small)] text-ink-soft"><T k="pages.tonic.fig.jar" /></dt>
-                <dd className="font-display text-[length:var(--size-statement)] leading-none lining-nums tabular-nums">{item.jar}</dd>
+              <div className="flex flex-col-reverse gap-2">
+                <dt className="text-[length:var(--size-small)] text-ink-soft"><T k="pages.tonic.fig.jar" /></dt>
+                <dd className="font-display text-[length:var(--size-figure)] leading-none lining-nums tabular-nums">{item.jar}</dd>
               </div>
-              <div className="text-right">
-                <dt className="mt-1 text-[length:var(--size-small)] text-ink-soft"><T k="pages.tonic.fig.price" /></dt>
-                <dd className="font-display text-[length:var(--size-statement)] leading-none lining-nums tabular-nums">{formatPrice(item.price)}</dd>
+              <div className="flex flex-col-reverse gap-2 text-right">
+                <dt className="text-[length:var(--size-small)] text-ink-soft"><T k="pages.tonic.fig.price" /></dt>
+                <dd className="font-display text-[length:var(--size-figure)] leading-none lining-nums tabular-nums">{formatPrice(item.price)}</dd>
               </div>
             </dl>
             <DayMeter days={item.days} label={`${item.days} ${dayWord}`} className="mt-6" />
