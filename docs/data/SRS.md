@@ -182,8 +182,8 @@ Behaviour:
 
 Behaviour:
 
-1. `POST /v1/uploads` (multipart form, field `file`) with the owner's session keeps the picture as a WebP resized for the site, at the storage host, and answers `{"url": "<address>"}`; an image field (`image`, `image_back`) stores that address. Files kept by the server itself (a run with no storage host) are served from `/v1/files/`.
-2. Without a session the upload answers 401; a missing `file` answers 422; a file that is not a picture answers 422 and nothing is kept; a file over the size the upload package allows is refused with a sentence naming the limit.
+1. `POST /v1/uploads` (multipart form, field `file`) with the owner's session keeps the picture as a WebP resized for the site and answers 200 `{"url": "<address>"}`; an image field (`image`, `image_back`) stores that address. The storage host is the object store the deployment is configured with for pictures; the url is an address on it. When none is configured (a local run) the server keeps the file on its own disk and the url is under `/v1/files/`, served by the server itself. Either way the url opens a WebP picture.
+2. Checks run in this order: no session answers 401; a missing `file` answers 422; a file larger than 5 MB (5,242,880 bytes; a file of exactly that size is accepted) answers 413 `{"error": "The picture is larger than 5 MB. Choose a smaller one."}`; a file that is not a picture (JPEG, PNG or WebP are accepted) answers 422. A refused upload keeps nothing, at the storage host or on disk.
 3. The six seeded pictures keep their `/images/...` addresses, which the frontend itself serves.
 
 **Acceptance criteria**
