@@ -175,7 +175,7 @@
         "description": "Change a price, add a tonic, mark a jar out of stock.",
         "heading": "Owner sign-in",
         "note": "This area is for the owner of An Trà.",
-        "title": "Owner sign-in — An Trà"
+        "title": "Owner sign-in"
       },
       "tonics": {
         "filter_need": "For",
@@ -208,7 +208,7 @@
       "lede": "Write which jar and how many. We reply, confirm what is in stock, and send the total.",
       "order_message": "Hello An Trà, I would like to order one jar of {name}.",
       "panel_heading": "Your message",
-      "title": "Contact — An Trà",
+      "title": "Contact",
       "waitlist_message": "Hello An Trà, please tell me when {name} is back in stock."
     },
     "order": {
@@ -256,7 +256,7 @@
       ],
       "steps_heading": "Three steps",
       "steps_line": "No account and no cart. Just a message.",
-      "title": "How to order — An Trà"
+      "title": "How to order"
     },
     "tonic": {
       "back": "The six",
@@ -320,7 +320,7 @@
       "in_stock": "In stock now",
       "lede": "Pick by what you need. Every jar shows its days, its size and its price.",
       "open": "What is in it",
-      "title": "The six — An Trà"
+      "title": "The six"
     }
   },
   "site": {
@@ -329,7 +329,7 @@
     "logo": "",
     "name": "An Trà",
     "soon": "Coming soon",
-    "title": "An Trà — six herbal tonics in glass jars, Hanoi"
+    "title": "Six herbal tonics in glass jars, Hanoi"
   },
   "six": {
     "all": "See all six",
