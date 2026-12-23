@@ -42,7 +42,7 @@ export default function OverviewPage({ title, nav, brand, intro, stats, panels =
   intro?: string;
   stats: readonly StatSpec[];
   /** What is waiting: a short table, a list of recent things. */
-  panels?: readonly { title: string; content: React.ReactNode }[];
+  panels?: readonly { title: string; description?: string; content: React.ReactNode }[];
   actions?: React.ReactNode;
   children?: React.ReactNode;
 }) {
@@ -57,7 +57,7 @@ export default function OverviewPage({ title, nav, brand, intro, stats, panels =
         </div>
       )}
       {panels.map((p) => (
-        <Panel key={p.title} title={p.title}>{p.content}</Panel>
+        <Panel key={p.title} title={p.title} description={p.description}>{p.content}</Panel>
       ))}
       {children}
     </DashboardLayout>
