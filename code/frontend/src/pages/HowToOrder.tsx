@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { T, useContent, useList } from "../editable";
 import { useCollection, useRecord } from "../data";
 import { Picture } from "../picture";
@@ -8,6 +9,23 @@ import ContactBand from "../components/ContactBand";
 import Icon, { type IconName } from "../components/Icon";
 import Numeral from "../components/Numeral";
 import Pill from "../components/Pill";
+
+/** One question: its answer is in the page only while it is open. */
+function FaqRow({ faq, number }: { faq: Faq; number: number }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <li data-record={`faqs:${faq.id}`} className="border-t border-ink">
+      <details className="group" open={open} onToggle={(e) => setOpen(e.currentTarget.open)}>
+        <summary className="grid cursor-pointer list-none grid-cols-[2rem_1fr_auto] items-baseline gap-x-4 py-5 [&::-webkit-details-marker]:hidden">
+          <span className="text-sm tabular-nums">{String(number).padStart(2, "0")}</span>
+          <span className="font-display text-[length:var(--size-h3)] leading-tight">{faq.question}</span>
+          <Icon name="expand" size={20} className="transition-transform group-open:rotate-180" />
+        </summary>
+        {open && <p className="max-w-[60ch] pb-6 pl-[3rem]">{faq.answer}</p>}
+      </details>
+    </li>
+  );
+}
 
 export default function HowToOrder() {
   usePageMeta("pages.order.title", "pages.order.description");
@@ -66,7 +84,7 @@ export default function HowToOrder() {
             <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-6">
               <Numeral value={shop.reply_hours} caption={<T k="pages.order.figures.reply" />} />
               <Numeral value={shop.hanoi_days} caption={<T k="pages.order.figures.days" />} />
-              <Numeral className="col-span-2 sm:col-span-1" value={formatPrice(shop.free_from)} count={false} caption={<T k="pages.order.figures.free" />} />
+              <Numeral className="col-span-2 sm:col-span-1" small value={formatPrice(shop.free_from)} count={false} caption={<T k="pages.order.figures.free" />} />
             </div>
           </div>
         </section>
@@ -112,18 +130,7 @@ export default function HowToOrder() {
             <Pill to="/contact" icon="chat" className="mt-8"><T k="pages.order.ask" /></Pill>
           </div>
           <ol className="border-b border-ink lg:col-span-8">
-            {faqs.map((f, i) => (
-              <li key={f.id} data-record={`faqs:${f.id}`} className="border-t border-ink">
-                <details className="group">
-                  <summary className="grid cursor-pointer list-none grid-cols-[2rem_1fr_auto] items-baseline gap-x-4 py-5 [&::-webkit-details-marker]:hidden">
-                    <span className="text-sm tabular-nums">{String(i + 1).padStart(2, "0")}</span>
-                    <span className="font-display text-[length:var(--size-h3)] leading-tight">{f.question}</span>
-                    <Icon name="expand" size={20} className="transition-transform group-open:rotate-180" />
-                  </summary>
-                  <p className="max-w-[60ch] pb-6 pl-[3rem]">{f.answer}</p>
-                </details>
-              </li>
-            ))}
+            {faqs.map((f, i) => <FaqRow key={f.id} faq={f} number={i + 1} />)}
           </ol>
         </div>
       </section>
