@@ -262,7 +262,7 @@ Behaviour:
 
 | # | Given | When | Then |
 |---|---|---|---|
-| AC-1 | The seeded records | `/admin/questions` loads | Eight rows with question, topic, answer; the search and Topic filter are shown |
+| AC-1 | The seeded records | `/admin/questions` loads | Eight rows with question, topic and last changed; the search and Topic filter are shown |
 | AC-2 | The Topic filter | "Delivery" is chosen | Three rows |
 | AC-3 | "Add" | A question, topic "Keeping" and an answer are entered and saved | The question is the first row and is last on `/how-to-order#questions` |
 | AC-4 | A question is edited | The answer is changed and saved | `/how-to-order` shows the new answer when that row is opened |
