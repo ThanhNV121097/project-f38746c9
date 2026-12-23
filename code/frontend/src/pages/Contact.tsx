@@ -28,7 +28,6 @@ export default function Contact() {
   const hours = useContent<string>("contact.hours");
   const orderText = useContent<string>("pages.contact.order_message");
   const waitText = useContent<string>("pages.contact.waitlist_message");
-  const reply = useContent<string>("band.reply");
   const photoAlt = useContent<string>("pages.contact.alt");
   const message = tonic ? fill(inStock(tonic) ? orderText : waitText, { name: tonic.name }) : "";
   const line = "inline-flex items-center gap-3";
