@@ -64,7 +64,7 @@ export default function ContactForm({ fields = [], className = "", tone = "light
   // border-field, not border-line: --line is a hairline meant to be nearly
   // invisible, and a field that borrows it has no edge a reader can find.
   const input = dark
-    ? "w-full appearance-none rounded-sm border border-ground/50 bg-transparent px-4 py-3 text-ground"
+    ? "w-full appearance-none rounded-sm border border-field bg-ground/10 px-4 py-3 text-ground"
     : "w-full appearance-none rounded-sm border border-field bg-surface px-4 py-3 text-ink";
   const button = dark ? "bg-accent text-accent-ink hover:bg-accent-soft" : "bg-ink text-surface hover:bg-ink-soft";
   return (
