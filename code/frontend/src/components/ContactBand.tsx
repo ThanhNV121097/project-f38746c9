@@ -24,10 +24,10 @@ export default function ContactBand({ withForm = true }: { withForm?: boolean })
       <div className="mx-auto grid max-w-page gap-12 px-[var(--gutter)] py-16 lg:grid-cols-2 lg:items-start lg:gap-16 lg:py-24">
         <div>
           <div className="flex items-end gap-2 text-spark" aria-hidden="true">
-            <Icon name="spark" size={34} /><Icon name="spark" size={18} /><Icon name="spark" size={12} />
+            <Icon name="spark" size={24} /><Icon name="spark" size={24} />
           </div>
           <T k="band.heading" as="h2" className="mt-6 max-w-[14ch] text-[length:var(--size-h2)] leading-[1.1]" />
-          <T k="band.line" as="p" className="mt-4 max-w-[46ch] text-ground/70" />
+          <T k="band.line" as="p" className="mt-6 max-w-[46ch] text-ground/70" />
           <ul className="mt-8 flex flex-col gap-3">
             {digits(phone) && <li><a href={`tel:${digits(phone)}`} className={line}><Icon name="phone" size={18} />{phone}</a></li>}
             {digits(zalo) && <li><a href={`https://zalo.me/${digits(zalo)}`} target="_blank" rel="noreferrer" className={line}><SocialIcon network="zalo" size={18} />{zalo}</a></li>}
