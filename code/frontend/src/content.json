@@ -1,62 +1,93 @@
 {
-  "site": {
-    "name": "Your business",
-    "logo": "",
-    "description": "One sentence on what the business is, for search results and shared links.",
-    "locale": "vi-VN",
-    "soon": "Coming soon"
+  "_invented": [
+    "band.line"
+  ],
+  "band": {
+    "heading": "Message us to order.",
+    "line": "Tell us which jar and how many. We confirm what is in stock and the total, then send it or keep it for you.",
+    "reply": "We reply within {hours} hours.",
+    "statement": "On every jar we print what is in it, how to take it and how many days it lasts."
   },
-  "nav": {
-    "links": [
-      {
-        "label": "Home",
-        "href": "/"
-      }
-    ],
-    "cta": {
-      "label": "Get in touch",
-      "href": "#contact"
-    },
-    "menu": {
-      "open": "Open menu",
-      "close": "Close menu"
-    }
-  },
-  "hero": {
-    "eyebrow": "",
-    "headline": "A headline of a few words",
-    "sub": "One line under it, and no more.",
-    "cta": {
-      "label": "Get in touch",
-      "href": "#contact"
-    }
-  },
-  "footer": {
-    "line": "Your business · District 1, Saigon"
-  },
-  "credits": {
-    "label": "Photos"
+  "card": {
+    "out": "Out of stock"
   },
   "contact": {
-    "heading": "Get in touch",
-    "phone": "",
-    "zalo": "",
-    "email": "",
     "address": "",
-    "hours": "",
     "dock": {
       "call": "Call us",
       "zalo": "Message us on Zalo"
     },
+    "email": "",
     "form": {
-      "name": "Your name",
-      "reply_to": "Phone or email",
+      "fields": {},
       "message": "Your message",
-      "send": "Send",
-      "sending": "Sending…",
-      "sent": "Thank you — we have your message and will answer soon.",
+      "name": "Your name",
       "offline": "This form is not connected yet — call or message us instead.",
-      "fields": {}
+      "reply_to": "Phone or email",
+      "send": "Send message",
+      "sending": "Sending…",
+      "sent": "Thank you — we have your message and will answer soon."
+    },
+    "heading": "Get in touch",
+    "hours": "",
+    "phone": "",
+    "zalo": ""
+  },
+  "credits": {
+    "label": "Photos"
+  },
+  "figures": {
+    "count": "tonics, one plain purpose each",
+    "longest": "days in the longest-lasting jar",
+    "stock": "in stock today"
+  },
+  "footer": {
+    "line": "Six herbal tonics in glass jars, made in Hanoi.",
+    "message": "Send a message",
+    "order": [
+      {
+        "href": "/how-to-order",
+        "label": "How to order"
+      },
+      {
+        "href": "/how-to-order#delivery",
+        "label": "Delivery"
+      },
+      {
+        "href": "/how-to-order#questions",
+        "label": "Questions"
+      }
+    ],
+    "order_heading": "Order",
+    "owner": "Owner sign-in",
+    "place": "Hanoi",
+    "reach": "Reach us",
+    "six": "The six"
+  },
+  "herbs": {
+    "label": "In the jars"
+  },
+  "hero": {
+    "alts": {
+      "cup": "Hands holding a warm cup of tea",
+      "herbs": "Dried herbs and flowers laid out on a pale table",
+      "jar": "A glass jar of golden honey with a wooden dipper"
+    },
+    "cta": {
+      "href": "/tonics",
+      "label": "See the six"
+    },
+    "eyebrow": "",
+    "headline": "Six jars, each for one plain thing.",
+    "secondary": "Message us to order",
+    "sub": "Herbal tonics made in Hanoi. Every jar says what is in it, how to take it and how many days it lasts.",
+    "tile": {
+      "lines": [
+        "What is in it",
+        "How to take it",
+        "How many days it lasts"
+      ],
+      "title": "Printed on every jar"
     }
   },
   "legal": {
@@ -64,9 +95,47 @@
     "registration": "",
     "registration_label": "Business registration no."
   },
+  "nav": {
+    "cta": {
+      "href": "/contact",
+      "label": "Message us"
+    },
+    "label": "Main",
+    "links": [
+      {
+        "href": "/tonics",
+        "label": "The six"
+      }
+    ],
+    "menu": {
+      "close": "Close menu",
+      "open": "Open menu"
+    }
+  },
+  "need": {
+    "heading": "Start from what you need",
+    "line": "A cold, sleep, digestion or the afternoon slump: pick the line that sounds like your day."
+  },
   "notFound": {
-    "title": "This page is not here",
+    "home": "Back to the home page",
     "lede": "The address may be mistyped, or the page has moved. Everything else is where it was.",
-    "home": "Back to the home page"
+    "title": "This page is not here"
+  },
+  "site": {
+    "description": "An Trà makes six herbal tonics in glass jars in Hanoi. Each is for one plain thing, and every jar says what is in it, how to take it and how many days it lasts.",
+    "locale": "vi-VN",
+    "logo": "",
+    "name": "An Trà",
+    "soon": "Coming soon",
+    "title": "An Trà — six herbal tonics in glass jars, Hanoi"
+  },
+  "six": {
+    "all": "See all six",
+    "heading": "The six",
+    "line": "Each one is for something plain. Tap a jar for what is in it and how to take it."
+  },
+  "units": {
+    "day": "day",
+    "days": "days"
   }
 }
