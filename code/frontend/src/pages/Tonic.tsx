@@ -20,6 +20,8 @@ export default function TonicPage() {
   const bandText = useContent<string>("pages.tonic.band");
   const daysOne = useContent<string>("units.day");
   const daysMany = useContent<string>("units.days");
+  const crumb = useContent<string>("pages.tonic.crumb");
+  const nextBatch = useContent<string>("pages.tonic.next_batch");
 
   if (!item) {
     return (
@@ -42,7 +44,7 @@ export default function TonicPage() {
   return (
     <>
       <section data-record={`tonics:${item.id}`} className="mx-auto max-w-page px-[var(--gutter)] pb-16 pt-4 lg:pb-24">
-        <nav aria-label={useContent<string>("pages.tonic.crumb")} className="flex items-center gap-2 text-sm text-ink-soft">
+        <nav aria-label={crumb} className="flex items-center gap-2 text-sm text-ink-soft">
           <Link to="/tonics" className="inline-flex items-center gap-1 hover:text-ink"><Icon name="back" size={16} /><T k="pages.tonic.back" /></Link>
           <span aria-hidden="true">/</span>
           <span className="text-ink">{item.name}</span>
@@ -76,7 +78,7 @@ export default function TonicPage() {
                 <Icon name={out ? "alert" : "done"} size={18} />
                 <T k={out ? "card.out" : "pages.tonic.in_stock"} />
                 {out && item.next_batch_date && (
-                  <span className="text-ink-soft">· {fill(useContent<string>("pages.tonic.next_batch"), { date: formatDate(item.next_batch_date, "medium") })}</span>
+                  <span className="text-ink-soft">· {fill(nextBatch, { date: formatDate(item.next_batch_date, "medium") })}</span>
                 )}
               </p>
             </div>
