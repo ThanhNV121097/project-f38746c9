@@ -17,7 +17,8 @@
  *
  * FOUR FIGURES, AND THE COUNT IS THE POINT. A row of eight is a row nobody
  * reads; the grid holds four across a laptop, two on a tablet, one on a
- * phone, so a fifth and sixth sit under the first four rather than squeezing
+ * phone (two across, so the work under them stays near the top), so a fifth
+ * and sixth sit under the first four rather than squeezing
  * all six into a line of unreadable numbers.
  */
 import DashboardLayout, { type NavGroup } from "../DashboardLayout";
@@ -33,10 +34,12 @@ export interface StatSpec {
   to?: string;
 }
 
-export default function OverviewPage({ title, nav, brand, stats, panels = [], actions, children }: {
+export default function OverviewPage({ title, nav, brand, intro, stats, panels = [], actions, children }: {
   title: string;
   nav: readonly NavGroup[];
   brand?: React.ReactNode;
+  /** One line above the figures: what this area is for. */
+  intro?: string;
   stats: readonly StatSpec[];
   /** What is waiting: a short table, a list of recent things. */
   panels?: readonly { title: string; content: React.ReactNode }[];
@@ -45,8 +48,9 @@ export default function OverviewPage({ title, nav, brand, stats, panels = [], ac
 }) {
   return (
     <DashboardLayout title={title} nav={nav} brand={brand} actions={actions}>
+      {intro && <p className="max-w-2xl text-sm text-ink-soft">{intro}</p>}
       {stats.length > 0 && (
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           {stats.map((s) => (
             <Stat key={s.label} label={s.label} value={s.value} note={s.note} icon={s.icon} to={s.to} />
           ))}
