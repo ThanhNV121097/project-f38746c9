@@ -138,6 +138,56 @@
     "title": "This page is not here"
   },
   "pages": {
+    "admin": {
+      "nav": {
+        "overview": "Overview",
+        "questions": "Questions",
+        "shop": "Shop details",
+        "site": "View the site",
+        "tonics": "Tonics"
+      },
+      "overview": {
+        "in_stock": "In stock",
+        "messages_note": "Messages sent from the site's form arrive in Agent Team, not here.",
+        "next": "Next batch",
+        "none_note": "When a batch runs out, mark the jar out of stock and it stays on the site with that label.",
+        "none_title": "Every jar is in stock",
+        "open": "Open",
+        "out_of_stock": "Out of stock",
+        "out_panel": "Out of stock now",
+        "questions": "Questions on the site",
+        "title": "Overview",
+        "tonics": "Tonics"
+      },
+      "questions": {
+        "filter_topic": "Topic",
+        "search": "Search questions",
+        "title": "Questions"
+      },
+      "shop": {
+        "delivery": "Delivery",
+        "delivery_note": "Shown on the how-to-order page.",
+        "messages": "Messages",
+        "messages_note": "How fast a customer can expect an answer.",
+        "title": "Shop details"
+      },
+      "signin": {
+        "description": "Change a price, add a tonic, mark a jar out of stock.",
+        "heading": "Owner sign-in",
+        "note": "This area is for the owner of An Trà.",
+        "title": "Owner sign-in — An Trà"
+      },
+      "tonics": {
+        "filter_need": "For",
+        "filter_stock": "Stock",
+        "hint": "Tap Mark out of stock when a batch runs out. The jar stays on the site, marked out of stock. Open a tonic to change its price, days or photograph.",
+        "mark_in": "Mark back in stock",
+        "mark_out": "Mark out of stock",
+        "search": "Search tonics",
+        "stock_note": "To mark this jar out of stock, change Stock on the Selling tab and save. Add the date of the next batch if you know it.",
+        "title": "Tonics"
+      }
+    },
     "contact": {
       "about": "About",
       "alt": "A woman writing a note at a table",
