@@ -47,6 +47,8 @@
   /* A figure set large: the numerals of the peach band, the figures of a
      jar's own page. */
   --size-numeral: clamp(2.5rem, 3.9vw, 3.5rem);
+  /* The three figures under a jar's name: days, size, price. */
+  --size-figure: clamp(1.5rem, 2.2vw, 2rem);
   --size-small: 0.8125rem;
 
   --radius: 20px;
