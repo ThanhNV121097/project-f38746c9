@@ -56,11 +56,13 @@ export default function Contact() {
               {email && <li><a href={`mailto:${email}`} className={line}><Icon name="mail" size={18} />{email}</a></li>}
               {address && <li className={line}><Icon name="address" size={18} />{address}</li>}
               {hours && <li className={line}><Icon name="hours" size={18} />{hours}</li>}
-              {shop && <li className={`${line} text-ink-soft`}><Icon name="hours" size={18} />{fill(reply, { hours: shop.reply_hours })}</li>}
             </ul>
           </div>
           <div data-testid="contact-form-panel" className="rounded bg-ink p-6 text-ground sm:p-10 lg:col-span-7">
-            <div className="flex items-end gap-2 text-spark" aria-hidden="true"><Icon name="spark" size={30} /><Icon name="spark" size={16} /><Icon name="spark" size={11} /></div>
+            <div className="flex items-start justify-between gap-4">
+              <div className="flex items-end gap-2 text-spark" aria-hidden="true"><Icon name="spark" size={24} /><Icon name="spark" size={24} /></div>
+              {shop && <p className="inline-flex items-center gap-2 text-sm text-ground/70"><Icon name="hours" size={18} />{fill(reply, { hours: shop.reply_hours })}</p>}
+            </div>
             <T k="pages.contact.panel_heading" as="h2" className="mt-5 text-[length:var(--size-h2)] leading-[1.1]" />
             {tonic && (
               <p className="mt-5 inline-flex flex-wrap items-center gap-x-3 gap-y-1 rounded-full bg-ground/10 px-4 py-2 text-sm" data-record={`tonics:${tonic.id}`}>
