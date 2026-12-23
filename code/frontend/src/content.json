@@ -172,9 +172,15 @@
         "title": "Shop details"
       },
       "signin": {
+        "back": "Back to the site",
         "description": "Change a price, add a tonic, mark a jar out of stock.",
         "heading": "Owner sign-in",
         "note": "This area is for the owner of An Trà.",
+        "tasks": [
+          "Change a price",
+          "Add a tonic with its photograph",
+          "Mark a jar out of stock"
+        ],
         "title": "Owner sign-in"
       },
       "tonics": {
@@ -315,11 +321,18 @@
       "count_one": "{count} jar",
       "description": "Six herbal tonics in glass jars, each for one plain thing, with what is in it, how to take it, how many days a jar lasts and the price.",
       "empty": "No jar matches that. Clear the filters to see all six.",
+      "fig": {
+        "days": "days",
+        "jar": "jar"
+      },
       "filter": "Filter by need",
       "heading": "The six",
       "in_stock": "In stock now",
       "lede": "Pick by what you need. Every jar shows its days, its size and its price.",
       "open": "What is in it",
+      "shown": "jars shown",
+      "shown_one": "jar shown",
+      "table": "Days, price and price a day of the six jars",
       "title": "The six"
     }
   },
