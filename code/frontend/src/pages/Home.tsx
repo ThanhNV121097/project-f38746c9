@@ -30,9 +30,10 @@ export default function Home() {
   const herbs = tonics.filter((t) => t.need !== "all");
   return (
     <>
-      <section className="mx-auto max-w-page px-[var(--gutter)] pb-16 pt-6 lg:pb-20 lg:pt-8">
-        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-6">
+      <section className="overflow-x-clip">
+        <div className="mx-auto max-w-page px-[var(--gutter)] pb-16 pt-6 lg:pb-20 lg:pt-8">
+        <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,540px)_minmax(0,1fr)] lg:gap-12">
+          <div>
             <SplitHeading k="hero.headline" as="h1" className="text-[length:var(--size-h1)] leading-[1.1]" />
             <T k="hero.sub" as="p" className="mt-6 max-w-[46ch] text-ink-soft" />
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
@@ -42,10 +43,10 @@ export default function Home() {
               </Link>
             </div>
           </div>
-          <div className="lg:col-span-6">
-            <div className="grid h-[340px] grid-cols-12 grid-rows-2 gap-3 sm:h-[420px] sm:gap-4 lg:h-[456px]">
-              <Tile src="/images/hero-jar.webp" alt={tiles.jar} className="col-span-7" />
-              <div className="col-span-5 flex flex-col justify-between rounded bg-accent-soft p-3 sm:p-6">
+          <div className="lg:-mr-[calc(max(var(--gutter),(100vw_-_1200px)/2_+_var(--gutter))_+_24px)]">
+            <div className="grid h-[340px] grid-cols-12 grid-rows-2 gap-3 sm:h-[420px] sm:gap-4 lg:h-[520px]">
+              <Tile src="/images/hero-jar.webp" alt={tiles.jar} className="col-span-7 lg:col-span-8" />
+              <div className="col-span-5 flex flex-col justify-between rounded bg-accent-soft lg:col-span-4 p-3 sm:p-6">
                 <Icon name="spark" size={26} />
                 <div>
                   <T k="hero.tile.title" as="p" className="font-display text-base leading-tight sm:text-2xl" />
@@ -56,18 +57,19 @@ export default function Home() {
                   </ul>
                 </div>
               </div>
-              <Tile src="/images/hero-cup.webp" alt={tiles.cup} className="col-span-5" />
-              <Tile src="/images/hero-herbs.webp" alt={tiles.herbs} className="col-span-7" />
+              <Tile src="/images/hero-cup.webp" alt={tiles.cup} className="col-span-5 lg:col-span-4" />
+              <Tile src="/images/hero-herbs.webp" alt={tiles.herbs} className="col-span-7 lg:col-span-8" />
             </div>
           </div>
         </div>
-        <div className="mt-12 border-t border-line pt-6 lg:mt-14">
+        <div className="mt-12 border-t border-line pt-6 lg:mt-10">
           <T k="herbs.label" as="p" className="text-[length:var(--size-small)] uppercase tracking-[0.14em] text-ink-soft" />
           <ul className="mt-4 flex flex-wrap items-center gap-x-10 gap-y-3 font-display text-2xl text-ink-soft">
             {herbs.map((t) => (
               <li key={t.id}><Link to={`/tonics/${t.id}`} className="transition-colors hover:text-ink">{t.name}</Link></li>
             ))}
           </ul>
+        </div>
         </div>
       </section>
 
@@ -99,7 +101,7 @@ export default function Home() {
         <div className="mx-auto grid max-w-page gap-12 px-[var(--gutter)] py-16 lg:grid-cols-12 lg:gap-16 lg:py-24">
           <div className="lg:col-span-5">
             <T k="need.heading" as="h2" className="max-w-[14ch] text-[length:var(--size-h2)] leading-[1.1]" />
-            <T k="need.line" as="p" className="mt-4 max-w-[40ch]" />
+            <T k="need.line" as="p" className="mt-6 max-w-[40ch]" />
             <Pill to="/contact" icon="chat" className="mt-8"><T k="nav.cta.label" /></Pill>
           </div>
           <ol className="border-b border-ink lg:col-span-7">
