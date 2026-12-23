@@ -45,11 +45,11 @@ export default function Home() {
           <div className="lg:col-span-6">
             <div className="grid h-[340px] grid-cols-12 grid-rows-2 gap-3 sm:h-[420px] sm:gap-4 lg:h-[456px]">
               <Tile src="/images/hero-jar.webp" alt={tiles.jar} className="col-span-7" />
-              <div className="col-span-5 flex flex-col justify-between rounded bg-accent-soft p-4 sm:p-6">
+              <div className="col-span-5 flex flex-col justify-between rounded bg-accent-soft p-3 sm:p-6">
                 <Icon name="spark" size={26} />
                 <div>
-                  <T k="hero.tile.title" as="p" className="font-display text-lg leading-tight sm:text-2xl" />
-                  <ul className="mt-3 flex flex-col gap-1 text-[length:var(--size-small)]">
+                  <T k="hero.tile.title" as="p" className="font-display text-base leading-tight sm:text-2xl" />
+                  <ul className="mt-3 hidden flex-col gap-1 text-[length:var(--size-small)] sm:flex">
                     {lines.map((_, i) => (
                       <li key={i} className="flex items-center gap-2"><Icon name="check" size={14} /><T k={`hero.tile.lines.${i}`} /></li>
                     ))}
