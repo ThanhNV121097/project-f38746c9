@@ -15,7 +15,7 @@ export default function Numeral({ value, caption, count = true, small = false, c
 }) {
   return (
     <div className={`border-t border-ink/40 pt-4 ${className}`}>
-      <p className={`font-display leading-none lining-nums tabular-nums ${small ? "text-[length:var(--size-statement)]" : "text-[length:var(--size-numeral)]"}`}>
+      <p className={`font-display leading-none lining-nums tabular-nums whitespace-nowrap ${small ? "text-[length:var(--size-statement)]" : "text-[length:var(--size-numeral)]"}`}>
         <span data-count={count ? "" : undefined}>{value}</span>
       </p>
       <p className="mt-3 max-w-[18ch] text-[length:var(--size-small)] leading-snug">{caption}</p>
