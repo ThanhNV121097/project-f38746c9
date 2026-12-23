@@ -42,6 +42,10 @@
   --color-danger: var(--danger);
   --color-danger-ink: var(--danger-ink);
   --color-wash: var(--wash);
+  --color-accent-soft: var(--accent-soft);
+  --color-band: var(--band);
+  --color-band-ink: var(--band-ink);
+  --color-spark: var(--spark);
 
   --font-display: var(--font-display), system-ui, sans-serif;
   --font-body: var(--font-body), sans-serif;
@@ -79,7 +83,7 @@
   }
 
   html { -webkit-text-size-adjust: 100%; }
-  body { margin: 0; background: var(--ground); color: var(--ink); font-family: var(--font-body), system-ui, sans-serif; font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-wrap: break-word; }
+  body { margin: 0; background: var(--ground); color: var(--ink); font-family: var(--font-body), system-ui, sans-serif; font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-wrap: break-word; }
   /* A WORD IN A HEADING IS NEVER CUT TO MAKE ROOM. `anywhere` was here, and
      it does more than break a word wider than its box: it tells a flex row
      the heading may be squeezed to one letter, so a heading beside a price
