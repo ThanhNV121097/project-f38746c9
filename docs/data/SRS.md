@@ -95,7 +95,7 @@ Behaviour:
 | AC-7 | The seed | `GET /v1/tonics?stock=in_stock` | Five tonics, no mixed box |
 | AC-8 | The seed | `GET /v1/tonics?price_from=90000&price_to=118000` | Ginger and honey (95000), cinnamon (98000), artichoke (118000); a tonic at exactly 90000 or 118000 would be included |
 | AC-9 | The seed | `GET /v1/tonics?need=` | All six: an empty value filters nothing |
-| AC-10 | The seed | `GET /v1/tonics?q=GINGER` | Ginger and honey only (the mixed box holds "Ginger and honey" only in its ingredients list, which the default search does not read) |
+| AC-10 | The seed | `GET /v1/tonics?q=GINGER` | `total` 2: Ginger and honey (its name) and Mixed box (its `not_for` reads "Contains honey in the ginger jar: not for children under 1 year."), in position order |
 | AC-11 | A record holding "Cửa Lò" in a searched text field | `q=cua lo` and `q=CỬA` | The record is returned by both |
 | AC-12 | The seed | `GET /v1/tonics?q=honey&search=name` | Only records whose name holds "honey" |
 | AC-13 | 13 tonics exist and the 13th, on page 2 of a plain list, is named "Zinnia" | `GET /v1/tonics?q=zinnia&limit=12` | `total` 1 and Zinnia is the only item on page 1 (search runs over all records, not over a page) |
