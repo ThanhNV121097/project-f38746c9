@@ -228,7 +228,7 @@ Behaviour:
 | AC-2 | The Selling tab | Price is changed to 140000 and "Save changes" pressed | "Saved." shows; `GET /v1/tonics/lotus-heart` holds 140000; `/tonics/lotus-heart` shows 140.000 ₫ |
 | AC-3 | The Selling tab | Stock is changed to "Out of stock", the next batch date "2027-02-01" entered and saved | The public page shows "Out of stock" and "next batch about 01/02/2027" |
 | AC-4 | The Selling tab | The next batch date is typed "tomorrow" and saved | The notice "It was not saved (…)" names the next batch field; nothing changes |
-| AC-5 | The Pictures tab | A new file is chosen for the photograph and saved | The record's `image` is the uploaded address and the public page shows the new picture |
+| AC-5 | The Basics tab (Photograph; the Pictures tab holds the second photograph) | A new file is chosen for the photograph and saved | The record's `image` is the uploaded address and the public page shows the new picture |
 | AC-6 | A required field is emptied | "Save changes" is pressed | "<Label> is needed" shows on the field and nothing is saved |
 | AC-7 | "Last changed" | The owner reads it | It shows the last save's date and time and cannot be edited |
 | AC-8 | "Delete" pressed and confirmed | The question | The tonic is removed and the browser goes to `/admin/tonics` |
