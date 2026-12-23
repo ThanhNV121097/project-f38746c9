@@ -32,6 +32,7 @@ export default function Contact() {
   const photoAlt = useContent<string>("pages.contact.alt");
   const message = tonic ? fill(inStock(tonic) ? orderText : waitText, { name: tonic.name }) : "";
   const line = "inline-flex items-center gap-3";
+  const reach = Boolean(digits(phone) || digits(zalo) || email || address || hours);
   const help = [
     ["/how-to-order#delivery", "pages.contact.help.delivery", "shipping"],
     ["/how-to-order#questions", "pages.contact.help.questions", "info"],
@@ -50,18 +51,23 @@ export default function Contact() {
                 <li key={key} className="flex items-center gap-3 border-t border-line py-4"><Icon name={icon} size={20} /><T k={key} /></li>
               ))}
             </ul>
-            <ul className="mt-8 flex flex-col gap-3 text-sm">
+            {reach && <ul className="mt-8 flex flex-col gap-3 text-sm">
               {digits(phone) && <li><a href={`tel:${digits(phone)}`} className={line}><Icon name="phone" size={18} />{phone}</a></li>}
               {digits(zalo) && <li><a href={`https://zalo.me/${digits(zalo)}`} target="_blank" rel="noreferrer" className={line}><SocialIcon network="zalo" size={18} />{zalo}</a></li>}
               {email && <li><a href={`mailto:${email}`} className={line}><Icon name="mail" size={18} />{email}</a></li>}
               {address && <li className={line}><Icon name="address" size={18} />{address}</li>}
               {hours && <li className={line}><Icon name="hours" size={18} />{hours}</li>}
-            </ul>
+            </ul>}
           </div>
           <div data-testid="contact-form-panel" className="rounded bg-ink p-6 text-ground sm:p-10 lg:col-span-7">
             <div className="flex items-start justify-between gap-4">
               <div className="flex items-end gap-2 text-spark" aria-hidden="true"><Icon name="spark" size={24} /><Icon name="spark" size={24} /></div>
-              {shop && <p className="inline-flex items-center gap-2 text-sm text-ground/70"><Icon name="hours" size={18} />{fill(reply, { hours: shop.reply_hours })}</p>}
+              {shop && (
+                <div className="text-right">
+                  <p className="font-display text-[length:var(--size-numeral)] leading-none lining-nums tabular-nums">{shop.reply_hours}</p>
+                  <p className="mt-2 text-[length:var(--size-small)] text-ground/70"><T k="pages.order.figures.reply" /></p>
+                </div>
+              )}
             </div>
             <T k="pages.contact.panel_heading" as="h2" className="mt-5 text-[length:var(--size-h2)] leading-[1.1]" />
             {tonic && (
