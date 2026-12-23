@@ -4,7 +4,8 @@ import { useCollection } from "../data";
 import { usePageMeta } from "../seo";
 import { useTableQuery } from "../lib/table";
 import { formatPrice } from "../lib/format";
-import { countByNeed, fill, inStock, needOptions, pricePerDay, type Tonic } from "../lib/tonics";
+import { countByNeed, inStock, needOptions, pricePerDay, type Tonic } from "../lib/tonics";
+import Numeral from "../components/Numeral";
 import ContactBand from "../components/ContactBand";
 import Icon from "../components/Icon";
 import TonicRow from "../components/TonicRow";
@@ -22,7 +23,7 @@ export default function Tonics() {
     where: { need: need || undefined, stock: onlyInStock ? "in_stock" : undefined },
   });
   const counts = countByNeed(everything);
-  const countWord = useContent<string>(found.total === 1 ? "pages.tonics.count_one" : "pages.tonics.count");
+  const tableLabel = useContent<string>("pages.tonics.table");
   const filterLabel = useContent<string>("pages.tonics.filter");
   return (
     <>
@@ -32,7 +33,10 @@ export default function Tonics() {
             <T k="pages.tonics.heading" as="h1" className="text-[length:var(--size-h1)] leading-[1.1]" />
             <T k="pages.tonics.lede" as="p" className="mt-6 max-w-[52ch] text-ink-soft" />
           </div>
-          <p className="text-sm text-ink-soft lg:col-span-5 lg:text-right" aria-live="polite">{fill(countWord, { count: found.total })}</p>
+          <div className="grid grid-cols-2 gap-6 rounded bg-accent-soft p-6 lg:col-span-5" aria-live="polite">
+            <Numeral value={found.total} caption={<T k={found.total === 1 ? "pages.tonics.shown_one" : "pages.tonics.shown"} />} />
+            <Numeral value={found.items.filter(inStock).length} caption={<T k="figures.stock" />} />
+          </div>
         </div>
 
         <div className="mt-10 flex flex-wrap items-center gap-2" role="group" aria-label={filterLabel}>
@@ -69,10 +73,9 @@ export default function Tonics() {
       <section className="bg-band text-band-ink">
         <div className="mx-auto max-w-page px-[var(--gutter)] py-16 lg:py-24">
           <T k="pages.tonics.compare" as="h2" className="max-w-[16ch] text-[length:var(--size-h2)] leading-[1.1]" />
-          <T k="pages.tonics.compare_line" as="p" className="mt-4 max-w-[52ch]" />
+          <T k="pages.tonics.compare_line" as="p" className="mt-6 max-w-[52ch]" />
           <div className="mt-12 overflow-x-auto">
-            <table className="w-full min-w-[34rem] border-collapse text-left">
-              <caption className="sr-only"><T k="pages.tonics.compare" /></caption>
+            <table aria-label={tableLabel} className="w-full min-w-[34rem] border-collapse text-left">
               <thead>
                 <tr className="border-b border-ink text-[length:var(--size-small)] uppercase tracking-[0.12em]">
                   <th scope="col" className="py-3 pr-4 font-medium"><T k="pages.tonics.col.tonic" /></th>
