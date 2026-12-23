@@ -28,9 +28,9 @@ export default function Pill({ to, href, kind = "ink", icon, end, children, clas
   const cls = `inline-flex h-10 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full px-5 text-sm font-medium transition-colors ${KINDS[kind]} ${className}`;
   const body = (
     <>
-      {icon && <Icon name={icon} size={16} />}
+      {icon && <Icon name={icon} size={20} />}
       {children}
-      {end && <Icon name={end} size={16} />}
+      {end && <Icon name={end} size={20} />}
     </>
   );
   if (to) return <Link to={to} className={cls} {...extra}>{body}</Link>;
