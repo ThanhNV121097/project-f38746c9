@@ -46,7 +46,7 @@ export default function Home() {
           <div className="lg:-mr-[calc(max(var(--gutter),(100vw_-_1200px)/2_+_var(--gutter))_+_24px)]">
             <div className="grid h-[340px] grid-cols-12 grid-rows-2 gap-3 sm:h-[420px] sm:gap-4 lg:h-[520px]">
               <Tile src="/images/hero-jar.webp" alt={tiles.jar} className="col-span-7 lg:col-span-8" />
-              <div className="col-span-5 flex flex-col justify-between rounded bg-accent-soft lg:col-span-4 p-3 sm:p-6">
+              <div className="col-span-5 flex flex-col justify-between rounded bg-accent-soft lg:col-span-4 lg:pr-12 p-3 sm:p-6">
                 <Icon name="spark" size={26} />
                 <div>
                   <T k="hero.tile.title" as="p" className="font-display text-base leading-tight sm:text-2xl" />
