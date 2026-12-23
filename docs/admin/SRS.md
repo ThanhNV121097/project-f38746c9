@@ -178,7 +178,7 @@ Behaviour:
 
 | # | Given | When | Then |
 |---|---|---|---|
-| AC-1 | The seeded records | `/admin/tonics` loads | Six rows with photograph, name, need badge, price, days and stock cell; the hint under the title is shown |
+| AC-1 | The seeded records | `/admin/tonics` loads | Six rows with photograph, name, need badge ("What it is for"), price, days a jar lasts and stock cell; the hint under the title is shown |
 | AC-2 | The same | "Out of stock" is chosen in "Stock" | One row (Mixed box) and the address holds `stock=out_of_stock` |
 | AC-3 | 25 tonics exist | The owner types a name that is on page 2 into "Search tonics" | That tonic is found (the search ran over all 25) |
 | AC-4 | A filter is on | "Clear filters" is pressed | All rows return and the filter is cleared |
