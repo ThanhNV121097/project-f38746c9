@@ -299,6 +299,7 @@
       "waitlist": "Tell me when it is back"
     },
     "tonics": {
+      "a_day": "a day",
       "all": "All",
       "clear": "Clear filters",
       "col": {
@@ -318,6 +319,7 @@
       "heading": "The six",
       "in_stock": "In stock now",
       "lede": "Pick by what you need. Every jar shows its days, its size and its price.",
+      "open": "What is in it",
       "title": "The six — An Trà"
     }
   },
