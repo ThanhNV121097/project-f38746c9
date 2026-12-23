@@ -1,0 +1,51 @@
+[
+  {
+    "name": "Pick a tonic by need and message to order",
+    "steps": [
+      {"action": "open", "path": "/tonics"},
+      {"action": "click", "selector": "[data-testid='need-sleep']"},
+      {"action": "expect", "selector": "[data-testid='tonic-card-lotus-heart']", "text": "Lotus heart"},
+      {"action": "click", "selector": "[data-testid='tonic-link-lotus-heart']"},
+      {"action": "expect", "selector": "[data-testid='tonic-days']", "text": "16"},
+      {"action": "click", "selector": "[data-testid='order-button']"},
+      {"action": "expect", "selector": "[data-testid='contact-form-panel']", "text": "Lotus heart"}
+    ]
+  },
+  {
+    "name": "Send a message from the home page",
+    "steps": [
+      {"action": "open", "path": "/"},
+      {"action": "expect", "selector": "[data-testid='home-contact-band']", "text": "Message"},
+      {"action": "type", "selector": "[data-testid='home-contact-band'] input[name='name']", "value": "Lan"},
+      {"action": "type", "selector": "[data-testid='home-contact-band'] input[name='reply_to']", "value": "lan@example.com"},
+      {"action": "type", "selector": "[data-testid='home-contact-band'] textarea[name='message']", "value": "One jar of ginger and honey, please."},
+      {"action": "click", "selector": "[data-testid='home-contact-band'] button[type='submit']"},
+      {"action": "expect", "selector": "[data-testid='home-contact-band']", "text": "message"}
+    ]
+  },
+  {
+    "name": "See which jar is out of stock",
+    "steps": [
+      {"action": "open", "path": "/tonics"},
+      {"action": "expect", "selector": "[data-testid='tonic-card-cinnamon']", "text": "Out of stock"},
+      {"action": "click", "selector": "[data-testid='tonic-link-cinnamon']"},
+      {"action": "expect", "selector": "[data-testid='stock-status']", "text": "Out of stock"}
+    ]
+  },
+  {
+    "name": "Owner marks a tonic out of stock",
+    "auth": true,
+    "steps": [
+      {"action": "open", "path": "/admin/tonics"},
+      {"action": "expect", "selector": "[data-testid='admin-tonics']", "text": "Lotus heart"}
+    ]
+  },
+  {
+    "name": "Read how ordering and delivery work",
+    "steps": [
+      {"action": "open", "path": "/how-to-order"},
+      {"action": "expect", "selector": "[data-testid='order-steps']", "text": "Message"},
+      {"action": "expect", "selector": "[data-testid='delivery-table']", "text": "Hanoi"}
+    ]
+  }
+]

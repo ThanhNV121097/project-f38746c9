@@ -1,0 +1,13 @@
+[
+  {"path": "/", "name": "Home"},
+  {"path": "/tonics", "name": "The six"},
+  {"path": "/tonics/:id", "name": "One tonic", "example": "/tonics/lotus-heart"},
+  {"path": "/how-to-order", "name": "How to order"},
+  {"path": "/contact", "name": "Contact"},
+  {"path": "/admin/sign-in", "name": "Owner sign-in", "sitemap": false},
+  {"path": "/admin", "name": "Admin overview", "auth": true},
+  {"path": "/admin/tonics", "name": "Admin tonics", "auth": true},
+  {"path": "/admin/tonics/:id", "name": "Admin tonic", "example": "/admin/tonics/lotus-heart", "auth": true},
+  {"path": "/admin/questions", "name": "Admin questions", "auth": true},
+  {"path": "/admin/shop", "name": "Admin shop details", "auth": true}
+]
