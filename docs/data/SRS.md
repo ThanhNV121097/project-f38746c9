@@ -190,7 +190,7 @@ Behaviour:
 
 | # | Given | When | Then |
 |---|---|---|---|
-| AC-1 | The owner's session | A JPEG is posted as `file` | 200 `{"url": …}`; the address opens a WebP picture |
+| AC-1 | The owner's session | A JPEG of 1 MB is posted as `file` | 200 `{"url": …}`; the address opens a WebP picture (under `/v1/files/` on a local run, on the storage host otherwise) |
 | AC-2 | The owner's session and the url from AC-1 | A tonic is added with `image` set to it | The tonic's page shows that picture |
 | AC-3 | No session | `POST /v1/uploads` | 401, nothing kept |
 | AC-4 | The owner's session | A text file is posted as `file` | 422, nothing kept |
