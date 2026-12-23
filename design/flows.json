@@ -27,8 +27,8 @@
     "name": "See which jar is out of stock",
     "steps": [
       {"action": "open", "path": "/tonics"},
-      {"action": "expect", "selector": "[data-testid='tonic-card-cinnamon']", "text": "Out of stock"},
-      {"action": "click", "selector": "[data-testid='tonic-link-cinnamon']"},
+      {"action": "expect", "selector": "[data-testid='tonic-card-mixed-box']", "text": "Out of stock"},
+      {"action": "click", "selector": "[data-testid='tonic-link-mixed-box']"},
       {"action": "expect", "selector": "[data-testid='stock-status']", "text": "Out of stock"}
     ]
   },
@@ -37,7 +37,9 @@
     "auth": true,
     "steps": [
       {"action": "open", "path": "/admin/tonics"},
-      {"action": "expect", "selector": "[data-testid='admin-tonics']", "text": "Lotus heart"}
+      {"action": "expect", "selector": "[data-testid='admin-tonics']", "text": "out of stock"},
+      {"action": "open", "path": "/admin/tonics/lotus-heart"},
+      {"action": "expect", "selector": "[data-testid='admin-stock-note']", "text": "Stock"}
     ]
   },
   {
