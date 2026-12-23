@@ -32,11 +32,13 @@ export default function Home() {
     <>
       <section className="overflow-x-clip">
         <div className="mx-auto max-w-page px-[var(--gutter)] pb-16 pt-6 lg:pb-20 lg:pt-8">
-        <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,540px)_minmax(0,1fr)] lg:gap-12">
-          <div>
-            <SplitHeading k="hero.headline" as="h1" className="text-[length:var(--size-h1)] leading-[1.1]" />
-            <T k="hero.sub" as="p" className="mt-6 max-w-[46ch] text-ink-soft" />
-            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,440px)_minmax(0,1fr)] lg:gap-12">
+          <div className="flex flex-col justify-between gap-10 lg:py-2">
+            <div>
+              <SplitHeading k="hero.headline" as="h1" className="text-[length:var(--size-h1)] leading-[1.1]" />
+              <T k="hero.sub" as="p" className="mt-6 max-w-[40ch] text-ink-soft" />
+            </div>
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
               <Pill to="/tonics" end="arrow" extra={{ "data-magnetic": true, "data-testid": "hero-cta" }}><T k="hero.cta.label" /></Pill>
               <Link to="/contact" className="inline-flex items-center gap-2 text-sm underline decoration-1 underline-offset-4">
                 <Icon name="chat" size={16} /><T k="hero.secondary" />
@@ -44,7 +46,7 @@ export default function Home() {
             </div>
           </div>
           <div className="lg:-mr-[calc(max(var(--gutter),(100vw_-_1200px)/2_+_var(--gutter))_+_24px)]">
-            <div className="grid h-[340px] grid-cols-12 grid-rows-2 gap-3 sm:h-[420px] sm:gap-4 lg:h-[520px]">
+            <div className="grid h-[340px] grid-cols-12 grid-rows-2 gap-3 sm:h-[420px] sm:gap-4 lg:h-[576px] lg:grid-rows-[340px_220px]">
               <Tile src="/images/hero-jar.webp" alt={tiles.jar} className="col-span-7 lg:col-span-8" />
               <div className="col-span-5 flex flex-col justify-between rounded bg-accent-soft lg:col-span-4 lg:pr-12 p-3 sm:p-6">
                 <Icon name="spark" size={26} />
