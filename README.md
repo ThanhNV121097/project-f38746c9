@@ -43,6 +43,8 @@ Each story is built, reviewed, tested and merged on its own.
 | # | Story | Module | Priority | Status |
 |---|---|---|---|---|
 | 1 | The site as designed | site | P1 | planned |
+| 2 | Site data from the database | data | P1 | planned |
+| 3 | Owner sign-in and session for the management area | admin | P1 | planned |
 
 ## Built with
 
@@ -58,13 +60,19 @@ Each story is built, reviewed, tested and merged on its own.
 |---|---|
 | `code/frontend/` | the site: `src/pages/` one file per page, `src/components/`, `src/data/` the records, `src/content.json` the words, `src/theme.css` the look |
 | `design/` | the design's own documents: moodboard, design system, pages, journeys |
+| `docs/` | requirements, architecture, test cases |
 | `.github/workflows/` | CI, container build, image publishing |
 
 ## Documents
 
 - [`design/moodboard.md`](design/moodboard.md) — the design's direction and its commitments
+- [`design/design-system.md`](design/design-system.md) — tokens, type, spacing and every component's states
 - [`design/pages.json`](design/pages.json) — every page of the site
 - [`design/flows.json`](design/flows.json) — the main journeys, followed in a browser on every design change
+- [`docs/brief-coverage.md`](docs/brief-coverage.md) — each line of the owner's brief and where the specification meets it
+- [`docs/admin/SRS.md`](docs/admin/SRS.md) — requirements for the `admin` module
+- [`docs/data/SRS.md`](docs/data/SRS.md) — requirements for the `data` module
+- [`docs/site/SRS.md`](docs/site/SRS.md) — requirements for the `site` module
 
 ## Getting started
 
